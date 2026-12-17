@@ -65,7 +65,7 @@ export const NewBotModal: React.FC<NewBotModalProps> = ({
 
   const selectedProvider = providers.find((p) => p.id === providerId);
   const installedClis = clis.filter((c) => c.installed);
-  const selectableClis = clis.filter((c) => c.installed || c.aspMode === "acp");
+  const selectableClis = clis.filter((c) => c.installed || c.deskLinkMode === "acp");
 
   const skillDepts = useMemo(
     () => ["All", ...Array.from(new Set(skills.map((s) => s.category)))],
@@ -115,7 +115,7 @@ export const NewBotModal: React.FC<NewBotModalProps> = ({
         pinned,
         providerId,
         model,
-        cliId: providerId === "asp-cli" ? cliId || installedClis[0]?.id || null : null,
+        cliId: providerId === "deskLink-cli" ? cliId || installedClis[0]?.id || null : null,
         reasoningEffort,
         timeoutSeconds: Number(timeoutSeconds || 60),
         rateLimitPerMinute: Number(rateLimitPerMinute || 20),
@@ -142,7 +142,7 @@ export const NewBotModal: React.FC<NewBotModalProps> = ({
             <div>
               <h2 className="text-lg font-semibold">{initialBot ? `Edit ${initialBot.name}` : "Meet your new Bot"}</h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Name, role, instructions, ASP/Provider binding, and natural-language rules.
+                Name, role, instructions, DeskLink/Provider binding, and natural-language rules.
               </p>
             </div>
           </div>
@@ -339,10 +339,10 @@ export const NewBotModal: React.FC<NewBotModalProps> = ({
               </select>
             </div>
 
-            {providerId === "asp-cli" ? (
+            {providerId === "deskLink-cli" ? (
               <div>
                 <label className="mb-1 flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
-                  <BrandIcon brand={mapProviderTypeToBrand(installedClis.find((c) => c.id === cliId)?.command || "asp-cli")} size={14} />
+                  <BrandIcon brand={mapProviderTypeToBrand(installedClis.find((c) => c.id === cliId)?.command || "deskLink-cli")} size={14} />
                   <span>Bind User CLI</span>
                 </label>
                 <select

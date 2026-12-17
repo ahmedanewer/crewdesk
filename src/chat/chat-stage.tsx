@@ -170,7 +170,7 @@ export const ChatStage: React.FC<ChatStageProps> = ({
 
   return (
     <section className="flex min-w-0 flex-1 flex-col bg-[var(--bg-surface)]">
-      {/* Top Header + Model/ASP Bar */}
+      {/* Top Header + Model/DeskLink Bar */}
       <header className="shrink-0 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         <div className="flex min-h-[52px] items-center justify-between gap-2 px-4 py-2">
           {/* Active Bot or Channel Identity */}
@@ -273,7 +273,7 @@ export const ChatStage: React.FC<ChatStageProps> = ({
           </div>
         </div>
 
-        {/* Dedicated ASP / CLI / Model / Effort Control Strip with Brand Icons */}
+        {/* Dedicated DeskLink / CLI / Model / Effort Control Strip with Brand Icons */}
         {bot && (
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 px-4 py-1.5">
             <ModelPickerBar

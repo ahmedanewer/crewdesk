@@ -1,17 +1,17 @@
 import { CrewDeskDatabase } from "../storage/database.js";
 import { discoverUserClis, executeCliPromptOrCommand } from "./cli-discovery.js";
-import type { AspEndpoint } from "../domain-types.js";
+import type { DeskLinkEndpoint } from "../domain-types.js";
 
-export interface AspJsonRpcRequest {
+export interface DeskLinkJsonRpcRequest {
   jsonrpc?: "2.0";
   id?: string | number | null;
   method: string;
   params?: Record<string, unknown>;
 }
 
-export interface AspManifest {
-  protocol: "ASP/1.0";
-  server: "CrewDesk Desktop ASP Host";
+export interface DeskLinkManifest {
+  protocol: "DeskLink/1.0";
+  server: "CrewDesk Desktop DeskLink Host";
   version: "1.0.0";
   capabilities: {
     bots: boolean;
@@ -27,10 +27,10 @@ export interface AspManifest {
   supportedMethods: string[];
 }
 
-export function getAspManifest(): AspManifest {
+export function getDeskLinkManifest(): DeskLinkManifest {
   return {
-    protocol: "ASP/1.0",
-    server: "CrewDesk Desktop ASP Host",
+    protocol: "DeskLink/1.0",
+    server: "CrewDesk Desktop DeskLink Host",
     version: "1.0.0",
     capabilities: {
       bots: true,
@@ -44,18 +44,18 @@ export function getAspManifest(): AspManifest {
       routines: true,
     },
     supportedMethods: [
-      "asp.initialize",
-      "asp.bots.list",
-      "asp.cli.discover",
-      "asp.cli.exec",
-      "asp.providers.list",
-      "asp.session.prompt",
-      "asp.approvals.list",
+      "deskLink.initialize",
+      "deskLink.bots.list",
+      "deskLink.cli.discover",
+      "deskLink.cli.exec",
+      "deskLink.providers.list",
+      "deskLink.session.prompt",
+      "deskLink.approvals.list",
     ],
   };
 }
 
-export async function probeAspEndpoint(endpoint: AspEndpoint, authToken: string): Promise<{ ok: boolean; status: AspEndpoint["status"]; capabilities: string[]; info: string }> {
+export async function probeDeskLinkEndpoint(endpoint: DeskLinkEndpoint, authToken: string): Promise<{ ok: boolean; status: DeskLinkEndpoint["status"]; capabilities: string[]; info: string }> {
   try {
     const res = await fetch(endpoint.url, {
       method: "POST",
@@ -66,7 +66,7 @@ export async function probeAspEndpoint(endpoint: AspEndpoint, authToken: string)
       body: JSON.stringify({
         jsonrpc: "2.0",
         id: 1,
-        method: "asp.initialize",
+        method: "deskLink.initialize",
         params: { client: "CrewDesk Desktop" },
       }),
     });
@@ -79,7 +79,7 @@ export async function probeAspEndpoint(endpoint: AspEndpoint, authToken: string)
           .filter(([, v]) => v)
           .map(([k]) => k)
       : ["chat"];
-    return { ok: true, status: "connected", capabilities: caps, info: "ASP endpoint reachable" };
+    return { ok: true, status: "connected", capabilities: caps, info: "DeskLink endpoint reachable" };
   } catch (err) {
     return {
       ok: false,
@@ -90,9 +90,9 @@ export async function probeAspEndpoint(endpoint: AspEndpoint, authToken: string)
   }
 }
 
-export async function handleAspRpc(
+export async function handleDeskLinkRpc(
   db: CrewDeskDatabase,
-  rpc: AspJsonRpcRequest,
+  rpc: DeskLinkJsonRpcRequest,
   onPromptBot: (botId: string, prompt: string) => Promise<unknown>
 ) {
   const id = rpc.id ?? null;
@@ -100,21 +100,21 @@ export async function handleAspRpc(
 
   try {
     switch (rpc.method) {
-      case "asp.initialize":
-        return { jsonrpc: "2.0", id, result: getAspManifest() };
+      case "deskLink.initialize":
+        return { jsonrpc: "2.0", id, result: getDeskLinkManifest() };
 
-      case "asp.bots.list":
+      case "deskLink.bots.list":
         return { jsonrpc: "2.0", id, result: { bots: db.listBots() } };
 
-      case "asp.providers.list":
+      case "deskLink.providers.list":
         return { jsonrpc: "2.0", id, result: { providers: db.listProviders() } };
 
-      case "asp.cli.discover": {
+      case "deskLink.cli.discover": {
         const clis = await discoverUserClis(db.listCustomClis());
         return { jsonrpc: "2.0", id, result: { clis } };
       }
 
-      case "asp.cli.exec": {
+      case "deskLink.cli.exec": {
         const cliId = String(p.cliId || "");
         const input = String(p.input || "");
         const cwd = String(p.cwd || db.dataDir);
@@ -127,10 +127,10 @@ export async function handleAspRpc(
         return { jsonrpc: "2.0", id, result: execResult };
       }
 
-      case "asp.approvals.list":
+      case "deskLink.approvals.list":
         return { jsonrpc: "2.0", id, result: { approvals: db.listApprovals() } };
 
-      case "asp.session.prompt": {
+      case "deskLink.session.prompt": {
         const botId = String(p.botId || db.listBots()[0]?.id || "");
         const prompt = String(p.prompt || "");
         if (!botId || !prompt) {

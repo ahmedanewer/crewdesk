@@ -7,7 +7,7 @@ import { initDatabaseSchema } from "./schema.js";
 import type {
   AppSettings,
   ApprovalRequest,
-  AspEndpoint,
+  DeskLinkEndpoint,
   AutomationRule,
   Bot,
   Channel,
@@ -155,7 +155,7 @@ export class CrewDeskDatabase {
       providerId: input.providerId || "local-demo",
       model: input.model || "crewdesk-auto",
       cliId: input.cliId ?? null,
-      aspEndpointId: input.aspEndpointId ?? null,
+      deskLinkEndpointId: input.deskLinkEndpointId ?? null,
       reasoningEffort: input.reasoningEffort || settings.defaultReasoningEffort || "medium",
       timeoutSeconds: input.timeoutSeconds ?? settings.defaultTimeoutSeconds ?? 60,
       rateLimitPerMinute: input.rateLimitPerMinute ?? settings.defaultRateLimitPerMinute ?? 20,
@@ -177,7 +177,7 @@ export class CrewDeskDatabase {
 
     this.db
       .prepare(
-        `INSERT INTO bots (id, company_id, name, handle, title, description, category, shape, color, pinned, status, status_text, provider_id, model, cli_id, asp_endpoint_id, reasoning_effort, timeout_seconds, rate_limit_per_minute, allow_host_computer_use, proactive_enabled, proactive_interval_minutes, unread_count, natural_rules, skill_ids_json, allow_list, block_list, workspace_dir, computer_control, created_at, updated_at)
+        `INSERT INTO bots (id, company_id, name, handle, title, description, category, shape, color, pinned, status, status_text, provider_id, model, cli_id, deskLink_endpoint_id, reasoning_effort, timeout_seconds, rate_limit_per_minute, allow_host_computer_use, proactive_enabled, proactive_interval_minutes, unread_count, natural_rules, skill_ids_json, allow_list, block_list, workspace_dir, computer_control, created_at, updated_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
@@ -196,7 +196,7 @@ export class CrewDeskDatabase {
         bot.providerId,
         bot.model,
         bot.cliId,
-        bot.aspEndpointId,
+        bot.deskLinkEndpointId,
         bot.reasoningEffort,
         bot.timeoutSeconds,
         bot.rateLimitPerMinute,
@@ -230,7 +230,7 @@ export class CrewDeskDatabase {
         `UPDATE bots SET
           name = ?, handle = ?, title = ?, description = ?, category = ?,
           shape = ?, color = ?, pinned = ?, status = ?, status_text = ?,
-          provider_id = ?, model = ?, cli_id = ?, asp_endpoint_id = ?,
+          provider_id = ?, model = ?, cli_id = ?, deskLink_endpoint_id = ?,
           reasoning_effort = ?, timeout_seconds = ?, rate_limit_per_minute = ?,
           allow_host_computer_use = ?, proactive_enabled = ?, proactive_interval_minutes = ?, unread_count = ?,
           natural_rules = ?, skill_ids_json = ?, allow_list = ?, block_list = ?,
@@ -251,7 +251,7 @@ export class CrewDeskDatabase {
         merged.providerId,
         merged.model,
         merged.cliId,
-        merged.aspEndpointId,
+        merged.deskLinkEndpointId,
         merged.reasoningEffort,
         merged.timeoutSeconds,
         merged.rateLimitPerMinute,
@@ -297,7 +297,7 @@ export class CrewDeskDatabase {
       providerId: String(r.provider_id || "local-demo"),
       model: String(r.model || "crewdesk-auto"),
       cliId: r.cli_id ? String(r.cli_id) : null,
-      aspEndpointId: r.asp_endpoint_id ? String(r.asp_endpoint_id) : null,
+      deskLinkEndpointId: r.deskLink_endpoint_id ? String(r.deskLink_endpoint_id) : null,
       reasoningEffort: (String(r.reasoning_effort || "medium") as ReasoningEffort),
       timeoutSeconds: Number(r.timeout_seconds || 60),
       rateLimitPerMinute: Number(r.rate_limit_per_minute || 20),
@@ -1149,7 +1149,7 @@ export class CrewDeskDatabase {
       );
   }
 
-  // ---- Custom CLIs & ASP Endpoints ----
+  // ---- Custom CLIs & DeskLink endpoints ----
   listCustomClis(): DiscoveredCli[] {
     const rows = this.db.prepare("SELECT * FROM custom_clis").all() as Record<string, unknown>[];
     return rows.map((r) => ({
@@ -1159,7 +1159,7 @@ export class CrewDeskDatabase {
       resolvedPath: String(r.command),
       installed: true,
       kind: String(r.kind) as DiscoveredCli["kind"],
-      aspMode: String(r.asp_mode) as DiscoveredCli["aspMode"],
+      deskLinkMode: String(r.deskLink_mode) as DiscoveredCli["deskLinkMode"],
       defaultArgs: JSON.parse(String(r.default_args || "[]")),
       modelFlag: String(r.model_flag || "--model"),
       effortFlag: String(r.effort_flag || "--effort"),
@@ -1173,14 +1173,14 @@ export class CrewDeskDatabase {
     const id = cli.id || `cli-${uuid().slice(0, 8)}`;
     this.db
       .prepare(
-        "INSERT OR REPLACE INTO custom_clis (id, name, command, kind, asp_mode, default_args, model_flag, effort_flag, supported_models, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        "INSERT OR REPLACE INTO custom_clis (id, name, command, kind, deskLink_mode, default_args, model_flag, effort_flag, supported_models, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
       )
       .run(
         id,
         cli.name,
         cli.command,
         cli.kind,
-        cli.aspMode,
+        cli.deskLinkMode,
         JSON.stringify(cli.defaultArgs || []),
         cli.modelFlag || "--model",
         cli.effortFlag || "--effort",
@@ -1284,25 +1284,25 @@ export class CrewDeskDatabase {
     this.db.prepare("DELETE FROM custom_clis WHERE id = ?").run(id);
   }
 
-  listAspEndpoints(): AspEndpoint[] {
-    const rows = this.db.prepare("SELECT * FROM asp_endpoints").all() as Record<string, unknown>[];
+  listDeskLinkEndpoints(): DeskLinkEndpoint[] {
+    const rows = this.db.prepare("SELECT * FROM deskLink_endpoints").all() as Record<string, unknown>[];
     return rows.map((r) => {
       const dec = r.auth_token_enc ? this.vault.decrypt(String(r.auth_token_enc)) : "";
       return {
         id: String(r.id),
         name: String(r.name),
         url: String(r.url),
-        protocol: String(r.protocol) as AspEndpoint["protocol"],
+        protocol: String(r.protocol) as DeskLinkEndpoint["protocol"],
         authTokenMasked: dec ? LocalVault.mask(dec) : "",
-        status: String(r.status) as AspEndpoint["status"],
+        status: String(r.status) as DeskLinkEndpoint["status"],
         capabilities: JSON.parse(String(r.capabilities || "[]")),
         lastCheckedAt: r.last_checked_at ? String(r.last_checked_at) : null,
       };
     });
   }
 
-  getAspEndpointSecret(id: string): { endpoint: AspEndpoint; authToken: string } | null {
-    const r = this.db.prepare("SELECT * FROM asp_endpoints WHERE id = ?").get(id) as Record<string, unknown> | undefined;
+  getDeskLinkEndpointSecret(id: string): { endpoint: DeskLinkEndpoint; authToken: string } | null {
+    const r = this.db.prepare("SELECT * FROM deskLink_endpoints WHERE id = ?").get(id) as Record<string, unknown> | undefined;
     if (!r) return null;
     const dec = r.auth_token_enc ? this.vault.decrypt(String(r.auth_token_enc)) : "";
     return {
@@ -1311,46 +1311,46 @@ export class CrewDeskDatabase {
         id: String(r.id),
         name: String(r.name),
         url: String(r.url),
-        protocol: String(r.protocol) as AspEndpoint["protocol"],
+        protocol: String(r.protocol) as DeskLinkEndpoint["protocol"],
         authTokenMasked: dec ? LocalVault.mask(dec) : "",
-        status: String(r.status) as AspEndpoint["status"],
+        status: String(r.status) as DeskLinkEndpoint["status"],
         capabilities: JSON.parse(String(r.capabilities || "[]")),
         lastCheckedAt: r.last_checked_at ? String(r.last_checked_at) : null,
       },
     };
   }
 
-  upsertAspEndpoint(input: {
+  upsertDeskLinkEndpoint(input: {
     id?: string;
     name: string;
     url: string;
-    protocol: AspEndpoint["protocol"];
+    protocol: DeskLinkEndpoint["protocol"];
     authToken?: string;
-    status?: AspEndpoint["status"];
+    status?: DeskLinkEndpoint["status"];
     capabilities?: string[];
-  }): AspEndpoint {
-    const id = input.id || `asp-${uuid().slice(0, 8)}`;
+  }): DeskLinkEndpoint {
+    const id = input.id || `deskLink-${uuid().slice(0, 8)}`;
     const enc = input.authToken ? this.vault.encrypt(input.authToken) : "";
     const now = new Date().toISOString();
     this.db
       .prepare(
-        `INSERT INTO asp_endpoints (id, name, url, protocol, auth_token_enc, status, capabilities, last_checked_at)
+        `INSERT INTO deskLink_endpoints (id, name, url, protocol, auth_token_enc, status, capabilities, last_checked_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            name = excluded.name,
            url = excluded.url,
            protocol = excluded.protocol,
-           auth_token_enc = CASE WHEN excluded.auth_token_enc = '' THEN asp_endpoints.auth_token_enc ELSE excluded.auth_token_enc END,
+           auth_token_enc = CASE WHEN excluded.auth_token_enc = '' THEN deskLink_endpoints.auth_token_enc ELSE excluded.auth_token_enc END,
            status = excluded.status,
            capabilities = excluded.capabilities,
            last_checked_at = excluded.last_checked_at`
       )
       .run(id, input.name, input.url, input.protocol, enc, input.status || "connected", JSON.stringify(input.capabilities || ["chat", "tools", "computer"]), now);
-    return this.listAspEndpoints().find((e) => e.id === id)!;
+    return this.listDeskLinkEndpoints().find((e) => e.id === id)!;
   }
 
-  deleteAspEndpoint(id: string) {
-    this.db.prepare("DELETE FROM asp_endpoints WHERE id = ?").run(id);
+  deleteDeskLinkEndpoint(id: string) {
+    this.db.prepare("DELETE FROM deskLink_endpoints WHERE id = ?").run(id);
   }
 
   // ---- Vault Entries ----
@@ -1566,10 +1566,10 @@ export class CrewDeskDatabase {
       globalGuardrails:
         map.get("globalGuardrails") ||
         "Never send external emails, spend money, delete production data, or publish changes without explicit user approval. Never expose raw passwords or 2FA codes in chat.",
-      aspServerEnabled: map.get("aspServerEnabled") !== "false",
+      deskLinkServerEnabled: map.get("deskLinkServerEnabled") !== "false",
       protocolPreference: (map.get("protocolPreference") as AppSettings["protocolPreference"]) || "dual",
-      aspPort: Number(map.get("aspPort") || 43110),
-      aspToken: map.get("aspToken") || "crewdesk-asp-local-token",
+      deskLinkPort: Number(map.get("deskLinkPort") || 43110),
+      deskLinkToken: map.get("deskLinkToken") || "crewdesk-desklink-local-token",
       defaultTimeoutSeconds: Number(map.get("defaultTimeoutSeconds") || 60),
       defaultRateLimitPerMinute: Number(map.get("defaultRateLimitPerMinute") || 20),
       defaultReasoningEffort: (map.get("defaultReasoningEffort") as ReasoningEffort) || "medium",

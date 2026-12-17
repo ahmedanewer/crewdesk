@@ -9,7 +9,7 @@ import {
 } from "../../protocols/cli-discovery.js";
 import { discoverUserIdes } from "../../protocols/ide-discovery.js";
 import { testProviderConnection } from "../../protocols/providers.js";
-import { getAspManifest, handleAspRpc, probeAspEndpoint } from "../../protocols/protocol.js";
+import { getDeskLinkManifest, handleDeskLinkRpc, probeDeskLinkEndpoint } from "../../protocols/protocol.js";
 import {
   CEO_DAILY_TOOLKITS,
   COMPOSIO_SETUP_DOCS,
@@ -202,15 +202,15 @@ export function createIntegrationsRouter(ctx: ApiRouteContext): Router {
     })
   );
 
-  // ---- ASP CLIs ----
+  // ---- DeskLink CLIs ----
   router.get(
-    "/asp/clis",
+    "/deskLink/clis",
     asyncHandler(async (_req, res) =>
       res.json(await discoverUserClis(db.listCustomClis()))
     )
   );
   router.post(
-    "/asp/clis/:id/probe",
+    "/deskLink/clis/:id/probe",
     asyncHandler(async (req, res) => {
       const clis = await discoverUserClis(db.listCustomClis());
       const cli = clis.find((c) => c.id === req.params.id);
@@ -225,21 +225,21 @@ export function createIntegrationsRouter(ctx: ApiRouteContext): Router {
     })
   );
   router.post(
-    "/asp/clis/custom",
+    "/deskLink/clis/custom",
     asyncHandler(async (req, res) => {
       db.addCustomCli(req.body);
       res.json(await discoverUserClis(db.listCustomClis()));
     })
   );
   router.delete(
-    "/asp/clis/custom/:id",
+    "/deskLink/clis/custom/:id",
     asyncHandler(async (req, res) => {
       db.deleteCustomCli(req.params.id);
       res.json(await discoverUserClis(db.listCustomClis()));
     })
   );
   router.post(
-    "/asp/clis/exec",
+    "/deskLink/clis/exec",
     asyncHandler(async (req, res) => {
       const clis = await discoverUserClis(db.listCustomClis());
       const cli = clis.find(
@@ -263,7 +263,7 @@ export function createIntegrationsRouter(ctx: ApiRouteContext): Router {
       );
       db.logAudit(
         null,
-        "asp-cli",
+        "deskLink-cli",
         `cli.exec:${cli.command}`,
         "allowed",
         String(req.body.input || "").slice(0, 120)
@@ -317,39 +317,39 @@ export function createIntegrationsRouter(ctx: ApiRouteContext): Router {
     res.json({ ok: true });
   });
 
-  // ---- ASP & ACP Protocol Endpoints & IDE Bridge ----
-  router.get("/asp/endpoints", (_req, res) => res.json(db.listAspEndpoints()));
+  // ---- DeskLink & ACP Protocol Endpoints & IDE Bridge ----
+  router.get("/deskLink/endpoints", (_req, res) => res.json(db.listDeskLinkEndpoints()));
   router.post(
-    "/asp/endpoints",
+    "/deskLink/endpoints",
     asyncHandler(async (req, res) => {
-      const saved = db.upsertAspEndpoint(req.body);
-      const secret = db.getAspEndpointSecret(saved.id);
+      const saved = db.upsertDeskLinkEndpoint(req.body);
+      const secret = db.getDeskLinkEndpointSecret(saved.id);
       if (secret && req.body.probe !== false) {
-        const probe = await probeAspEndpoint(secret.endpoint, secret.authToken);
-        db.upsertAspEndpoint({
+        const probe = await probeDeskLinkEndpoint(secret.endpoint, secret.authToken);
+        db.upsertDeskLinkEndpoint({
           ...saved,
           status: probe.status,
           capabilities: probe.capabilities,
         });
       }
-      res.json(db.listAspEndpoints());
+      res.json(db.listDeskLinkEndpoints());
     })
   );
-  router.delete("/asp/endpoints/:id", (req, res) => {
-    db.deleteAspEndpoint(req.params.id);
+  router.delete("/deskLink/endpoints/:id", (req, res) => {
+    db.deleteDeskLinkEndpoint(req.params.id);
     res.json({ ok: true });
   });
 
-  router.get("/asp/manifest", (_req, res) => res.json(getAspManifest()));
+  router.get("/deskLink/manifest", (_req, res) => res.json(getDeskLinkManifest()));
   router.post(
-    "/asp/rpc",
+    "/deskLink/rpc",
     asyncHandler(async (req, res) => {
-      const result = await handleAspRpc(db, req.body, async (botId, prompt) =>
+      const result = await handleDeskLinkRpc(db, req.body, async (botId, prompt) =>
         orchestrator.handleUserMessage({
           targetType: "bot",
           targetId: botId,
           content: prompt,
-          senderName: "ASP Client",
+          senderName: "DeskLink Client",
         })
       );
       res.json(result);
@@ -389,14 +389,14 @@ export function createIntegrationsRouter(ctx: ApiRouteContext): Router {
   router.get(
     "/ides",
     asyncHandler(async (_req, res) => {
-      res.json(await discoverUserIdes(db.getSettings().aspPort || 43110));
+      res.json(await discoverUserIdes(db.getSettings().deskLinkPort || 43110));
     })
   );
 
   router.post(
     "/ides/:id/write-config",
     asyncHandler(async (req, res) => {
-      const ides = await discoverUserIdes(db.getSettings().aspPort || 43110);
+      const ides = await discoverUserIdes(db.getSettings().deskLinkPort || 43110);
       const ide = ides.find((x) => x.id === req.params.id);
       if (!ide) return res.status(404).json({ error: "IDE not found" });
       try {

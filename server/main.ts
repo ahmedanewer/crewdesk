@@ -6,7 +6,7 @@ import cors from "cors";
 import express from "express";
 import { WebSocketServer, WebSocket } from "ws";
 import { acpBridge } from "./protocols/cli-discovery.js";
-import { handleAspRpc } from "./protocols/protocol.js";
+import { handleDeskLinkRpc } from "./protocols/protocol.js";
 import { createAppContainer } from "./app/container.js";
 import type { CrewDeskDatabase } from "./storage/database.js";
 import type { AutomationEngine } from "./agents/automations.js";
@@ -69,7 +69,7 @@ export async function createCrewDeskServer(options?: {
 
   wss.on("connection", (ws) => {
     eventBus.registerClient(ws);
-    ws.send(JSON.stringify({ event: "asp.ready", payload: { protocol: "ASP/1.0" } }));
+    ws.send(JSON.stringify({ event: "deskLink.ready", payload: { protocol: "DeskLink/1.0" } }));
 
     ws.on("message", async (raw) => {
       try {
@@ -98,12 +98,12 @@ export async function createCrewDeskServer(options?: {
                     .then((r) => ({ content: r.replies[0]?.content || "" })),
                 notify
               )
-            : await handleAspRpc(db, msg, async (botId, prompt) =>
+            : await handleDeskLinkRpc(db, msg, async (botId, prompt) =>
                 orchestrator.handleUserMessage({
                   targetType: "bot",
                   targetId: botId,
                   content: prompt,
-                  senderName: "ASP WebSocket Client",
+                  senderName: "DeskLink WebSocket Client",
                 })
               );
           if (resp) ws.send(JSON.stringify(resp));
@@ -173,7 +173,7 @@ const isMain =
 if (isMain) {
   createCrewDeskServer()
     .then((handle) => {
-      console.log(`[CrewDesk ASP Server] Listening on http://127.0.0.1:${handle.port} (dataDir: ${handle.dataDir})`);
+      console.log(`[CrewDesk DeskLink Server] Listening on http://127.0.0.1:${handle.port} (dataDir: ${handle.dataDir})`);
     })
     .catch((err) => {
       console.error("[CrewDesk Server] Failed to start:", err);

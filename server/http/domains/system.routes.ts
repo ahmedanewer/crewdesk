@@ -14,7 +14,7 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
   const router = express.Router();
 
   router.get("/health", (_req, res) => {
-    res.json({ ok: true, service: "crewdesk-backend", protocol: "ASP/1.0" });
+    res.json({ ok: true, service: "crewdesk-backend", protocol: "DeskLink/1.0" });
   });
 
   // ---- Bootstrap State (Multi-Company Scoped) ----
@@ -23,7 +23,7 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
     asyncHandler(async (req, res) => {
       const [clis, ides] = await Promise.all([
         discoverUserClis(db.listCustomClis()),
-        discoverUserIdes(db.getSettings().aspPort || 43110),
+        discoverUserIdes(db.getSettings().deskLinkPort || 43110),
       ]);
       const ollamaCli = clis.find(
         (c) => c.command === "ollama" && c.installed && c.supportedModels.length > 0
@@ -77,7 +77,7 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
         providers: db.listProviders(),
         clis,
         ides,
-        aspEndpoints: db.listAspEndpoints(),
+        deskLinkEndpoints: db.listDeskLinkEndpoints(),
         plugins: db.listPlugins(),
         templates: getAllTemplates(),
         skills: listAgencySkillsLight(),
@@ -177,7 +177,7 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
           pinned: i < 4,
           providerId: chosenProvId,
           model: provConfig?.defaultModel || "crewdesk-auto",
-          cliId: chosenProvId === "asp-cli" ? cliId || null : null,
+          cliId: chosenProvId === "deskLink-cli" ? cliId || null : null,
           naturalRules: tpl.naturalRules,
           skillIds: tpl.skillIds || [],
         });
@@ -194,7 +194,7 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
         pinned: createdBots.length < 4,
         providerId: chosenProvId,
         model: provConfig?.defaultModel || "crewdesk-auto",
-        cliId: chosenProvId === "asp-cli" ? cliId || null : null,
+        cliId: chosenProvId === "deskLink-cli" ? cliId || null : null,
         skillIds: Array.isArray(customBot.skillIds) ? customBot.skillIds : [],
       });
       createdBots.push(bot);

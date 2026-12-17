@@ -145,7 +145,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
   const [showEngineConfig, setShowEngineConfig] = useState(false);
 
   // Auto-pick best engine without forcing user to configure
-  const [providerId, setProviderId] = useState(installedClis.length > 0 ? "asp-cli" : "local-demo");
+  const [providerId, setProviderId] = useState(installedClis.length > 0 ? "deskLink-cli" : "local-demo");
   const [apiKey, setApiKey] = useState("");
   const [cliId, setCliId] = useState<string>(installedClis[0]?.id || "");
 
@@ -234,7 +234,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
           : {}),
         providerId,
         apiKey: apiKey.trim() || undefined,
-        cliId: providerId === "asp-cli" ? cliId || null : null,
+        cliId: providerId === "deskLink-cli" ? cliId || null : null,
       });
     } catch {
       setStep(2);
@@ -482,7 +482,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     ))}
                   </div>
 
-                  {providerId === "asp-cli" && installedClis.length > 0 && (
+                  {providerId === "deskLink-cli" && installedClis.length > 0 && (
                     <div className="flex items-center gap-2 text-xs">
                       <Terminal className="h-3.5 w-3.5 shrink-0" />
                       <select
@@ -501,7 +501,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
 
                   {selectedProvider &&
                     selectedProvider.type !== "local-demo" &&
-                    selectedProvider.type !== "asp-cli" &&
+                    selectedProvider.type !== "deskLink-cli" &&
                     selectedProvider.type !== "ollama" && (
                       <input
                         type="password"

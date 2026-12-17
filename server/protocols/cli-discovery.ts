@@ -15,7 +15,7 @@ interface KnownCliDef {
   name: string;
   command: string;
   kind: DiscoveredCli["kind"];
-  aspMode: DiscoveredCli["aspMode"];
+  deskLinkMode: DiscoveredCli["deskLinkMode"];
   defaultArgs: string[];
   modelFlag: string;
   effortFlag: string;
@@ -40,7 +40,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Claude Code CLI",
     command: "claude",
     kind: "ai-agent",
-    aspMode: "stdio-prompt",
+    deskLinkMode: "stdio-prompt",
     defaultArgs: ["-p"],
     modelFlag: "--model",
     effortFlag: "--effort",
@@ -65,7 +65,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "OpenAI Codex CLI",
     command: "codex",
     kind: "ai-agent",
-    aspMode: "stdio-prompt",
+    deskLinkMode: "stdio-prompt",
     defaultArgs: ["exec"],
     modelFlag: "-m",
     effortFlag: "-c",
@@ -91,7 +91,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Gemini CLI",
     command: "gemini",
     kind: "ai-agent",
-    aspMode: "stdio-prompt",
+    deskLinkMode: "stdio-prompt",
     defaultArgs: ["-p"],
     modelFlag: "-m",
     effortFlag: "",
@@ -115,7 +115,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "OpenCode CLI (ACP)",
     command: "opencode",
     kind: "ai-agent",
-    aspMode: "acp",
+    deskLinkMode: "acp",
     defaultArgs: ["acp", "--pure"],
     modelFlag: "-m",
     effortFlag: "--variant",
@@ -142,7 +142,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Codex (ACP)",
     command: "codex-acp",
     kind: "ai-agent",
-    aspMode: "acp",
+    deskLinkMode: "acp",
     defaultArgs: [],
     modelFlag: "",
     effortFlag: "",
@@ -158,7 +158,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     command: "agent",
     aliases: ["cursor-agent"],
     kind: "ai-agent",
-    aspMode: "acp",
+    deskLinkMode: "acp",
     defaultArgs: ["acp"],
     modelFlag: "",
     effortFlag: "",
@@ -179,7 +179,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     command: "agy",
     aliases: ["antigravity-cli", "antigravity"],
     kind: "ai-agent",
-    aspMode: "acp",
+    deskLinkMode: "acp",
     defaultArgs: ["acp"],
     modelFlag: "",
     effortFlag: "",
@@ -216,7 +216,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "DeepSeek Harness (ACP)",
     command: "dsh",
     kind: "ai-agent",
-    aspMode: "acp",
+    deskLinkMode: "acp",
     defaultArgs: ["--profile", "acp"],
     modelFlag: "",
     effortFlag: "",
@@ -236,7 +236,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Ollama CLI",
     command: "ollama",
     kind: "ai-agent",
-    aspMode: "stdio-prompt",
+    deskLinkMode: "stdio-prompt",
     defaultArgs: ["run"],
     modelFlag: "",
     effortFlag: "",
@@ -257,7 +257,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Aider",
     command: "aider",
     kind: "ai-agent",
-    aspMode: "stdio-prompt",
+    deskLinkMode: "stdio-prompt",
     defaultArgs: ["--message"],
     modelFlag: "--model",
     effortFlag: "--reasoning-effort",
@@ -276,7 +276,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "GitHub CLI (gh)",
     command: "gh",
     kind: "devtools",
-    aspMode: "shell",
+    deskLinkMode: "shell",
     defaultArgs: [],
     modelFlag: "",
     effortFlag: "",
@@ -289,7 +289,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Node.js",
     command: "node",
     kind: "runtime",
-    aspMode: "shell",
+    deskLinkMode: "shell",
     defaultArgs: ["-e"],
     modelFlag: "",
     effortFlag: "",
@@ -302,7 +302,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Python",
     command: "python",
     kind: "runtime",
-    aspMode: "shell",
+    deskLinkMode: "shell",
     defaultArgs: ["-c"],
     modelFlag: "",
     effortFlag: "",
@@ -315,7 +315,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "PowerShell",
     command: process.platform === "win32" ? "powershell" : "pwsh",
     kind: "runtime",
-    aspMode: "shell",
+    deskLinkMode: "shell",
     defaultArgs: ["-NoProfile", "-Command"],
     modelFlag: "",
     effortFlag: "",
@@ -328,7 +328,7 @@ const KNOWN_CLIS: KnownCliDef[] = [
     name: "Git",
     command: "git",
     kind: "devtools",
-    aspMode: "shell",
+    deskLinkMode: "shell",
     defaultArgs: [],
     modelFlag: "",
     effortFlag: "",
@@ -436,7 +436,7 @@ async function discoverLiveCliModels(def: KnownCliDef, resolvedPath: string | nu
     }
 
     // For ACP agents with no static list (or local binary), probe live availableModels via ACP handshake
-    if (def.aspMode === "acp" && def.supportedModels.length === 0 && !def.npxPackage) {
+    if (def.deskLinkMode === "acp" && def.supportedModels.length === 0 && !def.npxPackage) {
       const choices = await Promise.race([
         acpBridge.listModels(resolvedPath, def.defaultArgs, process.cwd()),
         new Promise<never>((_res, rej) => setTimeout(() => rej(new Error("probe timeout")), 4500)),
@@ -455,7 +455,7 @@ async function discoverLiveCliModels(def: KnownCliDef, resolvedPath: string | nu
 }
 
 export async function probeAcpCliModels(cli: DiscoveredCli): Promise<string[]> {
-  if (cli.aspMode !== "acp" || !cli.resolvedPath) return cli.supportedModels;
+  if (cli.deskLinkMode !== "acp" || !cli.resolvedPath) return cli.supportedModels;
   const choices = await acpBridge.listModels(cli.resolvedPath, cli.defaultArgs, process.cwd());
   const names = Array.from(new Set([...choices.map((c) => c.name || c.value).filter(Boolean), ...cli.supportedModels]));
   if (names.length > 0) {
@@ -501,7 +501,7 @@ export async function discoverUserClis(customClis: DiscoveredCli[] = []): Promis
         resolvedPath,
         installed,
         kind: def.kind,
-        aspMode: def.aspMode,
+        deskLinkMode: def.deskLinkMode,
         defaultArgs,
         modelFlag: def.modelFlag,
         effortFlag: def.effortFlag,
@@ -560,7 +560,7 @@ export async function executeCliPromptOrCommand(
   const isPs1 = targetBin.toLowerCase().endsWith(".ps1");
 
   // 0. Real Agent Client Protocol (ACP) JSON-RPC mode (`opencode --pure acp`, custom ACP binaries)
-  if (cli.aspMode === "acp") {
+  if (cli.deskLinkMode === "acp") {
     const acpArgs = cli.defaultArgs.length > 0 ? cli.defaultArgs : ["acp", "--pure"];
     const acpRes = await acpBridge.promptAcpAgent({
       command: targetBin,
@@ -611,7 +611,7 @@ export async function executeCliPromptOrCommand(
     }
   }
 
-  if (cli.aspMode === "json-rpc") {
+  if (cli.deskLinkMode === "json-rpc") {
     spawnCmd = isPs1 ? "powershell" : targetBin;
     spawnArgs = isPs1
       ? ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", targetBin, ...cli.defaultArgs, ...extraFlags]
@@ -620,7 +620,7 @@ export async function executeCliPromptOrCommand(
     stdinText = JSON.stringify({
       jsonrpc: "2.0",
       id: Date.now(),
-      method: "asp.session.prompt",
+      method: "deskLink.session.prompt",
       params: {
         prompt: input,
         cwd,
@@ -628,7 +628,7 @@ export async function executeCliPromptOrCommand(
         reasoningEffort: options.reasoningEffort,
       },
     });
-  } else if (cli.aspMode === "stdio-prompt") {
+  } else if (cli.deskLinkMode === "stdio-prompt") {
     // Pass prompt via stdin for CLIs that safely accept piped prompt (`claude`, `ollama`, `gemini`)
     // or flatten newlines safely for CLI positional argument invocation on Windows cmd.exe.
     const supportsPipePrompt = cli.command === "claude" || cli.command === "ollama";
@@ -672,7 +672,7 @@ export async function executeCliPromptOrCommand(
       env: {
         ...process.env,
         CREWDESK_WORKSPACE: cwd,
-        CREWDESK_ASP: "1",
+        CREWDESK_DESKLINK: "1",
         CREWDESK_ACP: "1",
         ...(options.model ? { CREWDESK_MODEL: options.model } : {}),
         ...(options.reasoningEffort ? { CREWDESK_REASONING_EFFORT: options.reasoningEffort } : {}),

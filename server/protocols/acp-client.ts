@@ -903,7 +903,7 @@ export class AcpBridgeManager {
             id,
             result: {
               protocolVersion: 1,
-              agentInfo: { name: "CrewDesk Dual ACP+ASP Server", version: "1.1.0" },
+              agentInfo: { name: "CrewDesk Dual ACP+DeskLink Server", version: "1.1.0" },
               agentCapabilities: {
                 loadSession: false,
                 promptCapabilities: { embeddedContext: true, image: false },

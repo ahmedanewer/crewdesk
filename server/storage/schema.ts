@@ -43,7 +43,7 @@ export function initDatabaseSchema(db: DatabaseSync): void {
       provider_id TEXT NOT NULL DEFAULT 'local-demo',
       model TEXT NOT NULL DEFAULT 'crewdesk-auto',
       cli_id TEXT,
-      asp_endpoint_id TEXT,
+      deskLink_endpoint_id TEXT,
       natural_rules TEXT NOT NULL DEFAULT '',
       allow_list TEXT NOT NULL DEFAULT '[]',
       block_list TEXT NOT NULL DEFAULT '[]',
@@ -208,7 +208,7 @@ export function initDatabaseSchema(db: DatabaseSync): void {
       name TEXT NOT NULL,
       command TEXT NOT NULL,
       kind TEXT NOT NULL DEFAULT 'custom',
-      asp_mode TEXT NOT NULL DEFAULT 'stdio-prompt',
+      deskLink_mode TEXT NOT NULL DEFAULT 'stdio-prompt',
       default_args TEXT NOT NULL DEFAULT '[]',
       model_flag TEXT NOT NULL DEFAULT '--model',
       effort_flag TEXT NOT NULL DEFAULT '--effort',
@@ -233,11 +233,11 @@ export function initDatabaseSchema(db: DatabaseSync): void {
       created_at TEXT NOT NULL
     );
 
-    CREATE TABLE IF NOT EXISTS asp_endpoints (
+    CREATE TABLE IF NOT EXISTS deskLink_endpoints (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       url TEXT NOT NULL,
-      protocol TEXT NOT NULL DEFAULT 'asp-http',
+      protocol TEXT NOT NULL DEFAULT 'deskLink-http',
       auth_token_enc TEXT NOT NULL DEFAULT '',
       status TEXT NOT NULL DEFAULT 'disconnected',
       capabilities TEXT NOT NULL DEFAULT '[]',

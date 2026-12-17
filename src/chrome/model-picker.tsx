@@ -45,7 +45,7 @@ export const ModelPickerBar: React.FC<ModelPickerBarProps> = ({
 
   const installedClis = useMemo(() => clis.filter((c) => c.installed), [clis]);
   const selectableClis = useMemo(
-    () => clis.filter((c) => c.installed || c.aspMode === "acp"),
+    () => clis.filter((c) => c.installed || c.deskLinkMode === "acp"),
     [clis]
   );
   const activeProv = providers.find((p) => p.id === providerId) || providers[0];
@@ -53,7 +53,7 @@ export const ModelPickerBar: React.FC<ModelPickerBarProps> = ({
 
   const modelList = useMemo(() => {
     const raw =
-      providerId === "asp-cli" && activeCli?.supportedModels.length
+      providerId === "deskLink-cli" && activeCli?.supportedModels.length
         ? activeCli.supportedModels
         : activeProv?.models || [model];
     const base = raw.includes(model) ? raw : [model, ...raw];
@@ -90,10 +90,10 @@ export const ModelPickerBar: React.FC<ModelPickerBarProps> = ({
                     onChange({
                       providerId: p.id,
                       model:
-                        p.id === "asp-cli"
+                        p.id === "deskLink-cli"
                           ? firstCli?.supportedModels[0] || "auto-cli"
                           : p.defaultModel || p.models[0],
-                      cliId: p.id === "asp-cli" ? cliId || firstCli?.id || null : null,
+                      cliId: p.id === "deskLink-cli" ? cliId || firstCli?.id || null : null,
                     });
                     setOpenMenu(null);
                   }}
@@ -116,15 +116,15 @@ export const ModelPickerBar: React.FC<ModelPickerBarProps> = ({
         )}
       </div>
 
-      {/* 2. CLI Selector (when ASP User CLI Bridge is chosen) */}
-      {providerId === "asp-cli" && (
+      {/* 2. CLI Selector (when DeskLink CLI Bridge is chosen) */}
+      {providerId === "deskLink-cli" && (
         <div className="relative">
           <button
             type="button"
             onClick={() => setOpenMenu((m) => (m === "cli" ? null : "cli"))}
             className="flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] transition hover:bg-[var(--bg-subtle)]"
           >
-            <BrandIcon brand={mapProviderTypeToBrand(activeCli?.command || "asp-cli")} size={14} />
+            <BrandIcon brand={mapProviderTypeToBrand(activeCli?.command || "deskLink-cli")} size={14} />
             <span>{activeCli?.command || "Choose CLI"}</span>
             <ChevronDown className="h-3 w-3 opacity-60" />
           </button>

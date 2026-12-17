@@ -625,7 +625,7 @@ export class BotOrchestrator {
         return msg;
       }
 
-      // 2. Full AI Provider / User CLI / ASP Remote Invocation — streamed live with thinking + steps
+      // 2. Full AI Provider / User CLI / DeskLink Remote Invocation — streamed live with thinking + steps
       return await this.runStreamedModelTurn(bot, targetType, targetId, trimmed, opts.onEvent, opts.group);
     } catch (err) {
       this.setBotStatus(bot, "idle", "");
@@ -811,7 +811,7 @@ export class BotOrchestrator {
 
       const clis = bot.cliId ? await discoverUserClis(this.db.listCustomClis()) : [];
       const boundCli = bot.cliId ? clis.find((c) => c.id === bot.cliId) ?? null : null;
-      const aspEndpoint = bot.aspEndpointId ? this.db.getAspEndpointSecret(bot.aspEndpointId) : null;
+      const deskLinkEndpoint = bot.deskLinkEndpointId ? this.db.getDeskLinkEndpointSecret(bot.deskLinkEndpointId) : null;
 
       this.setBotStatus(bot, "thinking", "Thinking");
       const aiRes = await invokeProvider({
@@ -823,7 +823,7 @@ export class BotOrchestrator {
         timeoutSeconds: bot.timeoutSeconds || settings.defaultTimeoutSeconds,
         messages: [{ role: "system", content: systemPrompt }, ...history],
         cli: boundCli,
-        aspEndpoint,
+        deskLinkEndpoint,
         onEvent: sink,
         requestPermission: async (req) => {
           const textBlob = `${req.title} ${JSON.stringify(req.rawInput ?? "")}`;

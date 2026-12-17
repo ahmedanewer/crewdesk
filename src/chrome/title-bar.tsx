@@ -61,7 +61,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({
           </span>
           <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[10.5px] font-medium text-[var(--text-secondary)]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            ASP/1.0
+            DeskLink/1.0
           </span>
         </div>
       </div>

@@ -134,7 +134,7 @@ function seedProviders(db: CrewDeskDatabase) {
   const catalog: Array<{
     id: string;
     name: string;
-    type: "local-demo" | "asp-cli" | "openai" | "anthropic" | "gemini" | "xai" | "deepseek" | "openrouter" | "groq" | "ollama" | "custom-openai";
+    type: "local-demo" | "deskLink-cli" | "openai" | "anthropic" | "gemini" | "xai" | "deepseek" | "openrouter" | "groq" | "ollama" | "custom-openai";
     baseUrl: string;
     defaultModel: string;
     models: string[];
@@ -150,9 +150,9 @@ function seedProviders(db: CrewDeskDatabase) {
       isDefault: true,
     },
     {
-      id: "asp-cli",
-      name: "ASP User CLI Bridge",
-      type: "asp-cli",
+      id: "deskLink-cli",
+      name: "DeskLink CLI Bridge",
+      type: "deskLink-cli",
       baseUrl: "",
       defaultModel: "auto-cli",
       models: ["auto-cli", "claude", "codex", "gemini", "opencode", "ollama", "aider"],

@@ -31,7 +31,7 @@ export type BrandKey =
   | "nvidia"
   | "opencode"
   | "aider"
-  | "asp-cli"
+  | "deskLink-cli"
   | "local-demo"
   | "custom-openai"
   | "gh"
@@ -80,7 +80,7 @@ export function mapProviderTypeToBrand(typeOrCmd: string): BrandKey {
   if (t === "python") return "python";
   if (t === "powershell" || t === "pwsh") return "powershell";
   if (t === "git") return "git";
-  if (t.includes("asp-cli")) return "asp-cli";
+  if (t.includes("deskLink-cli")) return "deskLink-cli";
   if (t.includes("custom")) return "custom-openai";
   return "local-demo";
 }
@@ -224,7 +224,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
           <GitBranch className="h-[70%] w-[70%]" />
         </span>
       );
-    case "asp-cli":
+    case "deskLink-cli":
     case "powershell":
     case "node":
     case "python":

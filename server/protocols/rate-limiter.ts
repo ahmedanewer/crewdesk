@@ -1,5 +1,5 @@
 /**
- * Sliding-window Rate Limiter per Bot / Provider / ASP Client.
+ * Sliding-window Rate Limiter per Bot / Provider / DeskLink Client.
  * Prevents runaway loops and respects user-configured requests-per-minute limits.
  */
 export class RateLimiter {

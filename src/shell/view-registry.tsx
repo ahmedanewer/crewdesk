@@ -358,7 +358,7 @@ export const MainViewOutlet: React.FC = () => {
         providers={data.providers}
         clis={data.clis}
         ides={data.ides || []}
-        aspEndpoints={data.aspEndpoints}
+        deskLinkEndpoints={data.deskLinkEndpoints}
         onRefresh={async () => {
           await refreshBootstrap();
         }}

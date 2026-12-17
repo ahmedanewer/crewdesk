@@ -1,4 +1,4 @@
-import type { AspEndpoint, Bot, DiscoveredCli, ProviderConfig, ReasoningEffort } from "../domain-types.js";
+import type { DeskLinkEndpoint, Bot, DiscoveredCli, ProviderConfig, ReasoningEffort } from "../domain-types.js";
 import type { StreamSink } from "../agents/run-stream.js";
 import type { AcpPermissionHandler } from "./acp-client.js";
 import { executeCliPromptOrCommand } from "./cli-discovery.js";
@@ -25,7 +25,7 @@ export interface InvokeParams {
   timeoutSeconds?: number;
   messages: ChatTurn[];
   cli?: DiscoveredCli | null;
-  aspEndpoint?: { endpoint: AspEndpoint; authToken: string } | null;
+  deskLinkEndpoint?: { endpoint: DeskLinkEndpoint; authToken: string } | null;
   /** Live stream sink: text / thinking deltas and steps. Optional — non-streaming callers just await the result. */
   onEvent?: StreamSink;
   /** ACP agents ask the human through this before running their own tools. */
@@ -149,27 +149,27 @@ function anthropicThinkingConfig(model: string, effort: ReasoningEffort): Record
 }
 
 export async function invokeProvider(params: InvokeParams): Promise<ProviderResponse> {
-  const { bot, provider, apiKey, model, messages, cli, aspEndpoint } = params;
+  const { bot, provider, apiKey, model, messages, cli, deskLinkEndpoint } = params;
   const emit: StreamSink = params.onEvent || (() => {});
   const effort = params.reasoningEffort || bot.reasoningEffort || "medium";
   const timeoutMs = Math.max(3000, (params.timeoutSeconds ?? bot.timeoutSeconds ?? 60) * 1000);
   const lastUserMsg = [...messages].reverse().find((m) => m.role === "user")?.content || "";
   const signal = params.signal ? AbortSignal.any([params.signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs);
 
-  // 1. ASP Remote Agent Endpoint
-  if (provider.type === "asp-remote" && aspEndpoint) {
-    emit({ type: "step", id: "model-call", kind: "model", title: `Calling ASP endpoint ${aspEndpoint.endpoint.name}`, status: "running" });
-    const res = await fetch(aspEndpoint.endpoint.url, {
+  // 1. DeskLink Remote Agent Endpoint
+  if (provider.type === "deskLink-remote" && deskLinkEndpoint) {
+    emit({ type: "step", id: "model-call", kind: "model", title: `Calling DeskLink endpoint ${deskLinkEndpoint.endpoint.name}`, status: "running" });
+    const res = await fetch(deskLinkEndpoint.endpoint.url, {
       method: "POST",
       signal,
       headers: {
         "Content-Type": "application/json",
-        ...(aspEndpoint.authToken ? { Authorization: `Bearer ${aspEndpoint.authToken}` } : {}),
+        ...(deskLinkEndpoint.authToken ? { Authorization: `Bearer ${deskLinkEndpoint.authToken}` } : {}),
       },
       body: JSON.stringify({
         jsonrpc: "2.0",
         id: Date.now(),
-        method: "asp.session.prompt",
+        method: "deskLink.session.prompt",
         params: {
           botId: bot.id,
           botName: bot.name,
@@ -180,32 +180,32 @@ export async function invokeProvider(params: InvokeParams): Promise<ProviderResp
         },
       }),
     });
-    if (!res.ok) throw new Error(`ASP Remote error (${res.status}): ${await res.text()}`);
+    if (!res.ok) throw new Error(`DeskLink Remote error (${res.status}): ${await res.text()}`);
     const json = (await res.json()) as { result?: { text?: string; thinking?: string }; text?: string; error?: { message?: string } };
-    if (json.error) throw new Error(json.error.message || "ASP Remote JSON-RPC error");
+    if (json.error) throw new Error(json.error.message || "DeskLink Remote JSON-RPC error");
     const text = json.result?.text || json.text || JSON.stringify(json);
     if (json.result?.thinking) emit({ type: "thinking", delta: json.result.thinking });
     emit({ type: "text", delta: text });
-    emit({ type: "step", id: "model-call", kind: "model", title: `ASP endpoint ${aspEndpoint.endpoint.name} replied`, status: "done" });
+    emit({ type: "step", id: "model-call", kind: "model", title: `DeskLink endpoint ${deskLinkEndpoint.endpoint.name} replied`, status: "done" });
     return {
       text,
-      providerUsed: `ASP (${aspEndpoint.endpoint.name})`,
+      providerUsed: `DeskLink (${deskLinkEndpoint.endpoint.name})`,
       modelUsed: model,
       reasoningEffort: effort,
       raw: json,
     };
   }
 
-  // 2. ASP Local User CLI Bridge (with full model + reasoning effort flags + timeout)
-  if (provider.type === "asp-cli") {
+  // 2. DeskLink Local User CLI Bridge (with full model + reasoning effort flags + timeout)
+  if (provider.type === "deskLink-cli") {
     if (!cli || !cli.installed) {
-      throw new Error("No installed user CLI bound to this Bot. Choose an installed CLI in Settings > ASP & CLIs.");
+      throw new Error("No installed user CLI bound to this Bot. Choose an installed CLI in Settings > DeskLink & CLIs.");
     }
     const sys = messages.find((m) => m.role === "system")?.content || "";
     const composedPrompt =
-      cli.aspMode === "shell"
+      cli.deskLinkMode === "shell"
         ? lastUserMsg
-        : cli.aspMode === "acp"
+        : cli.deskLinkMode === "acp"
         ? `${sys ? `${sys}\n\n` : ""}User request: ${lastUserMsg}`
         : `[Role: ${bot.name} — ${bot.title} | Thinking Effort: ${effort}]\n${sys ? `Context: ${sys.slice(0, 800)}\n` : ""}User request: ${lastUserMsg}`;
     const result = await executeCliPromptOrCommand(cli, composedPrompt, bot.workspaceDir, {
@@ -215,7 +215,7 @@ export async function invokeProvider(params: InvokeParams): Promise<ProviderResp
       onEvent: emit,
       requestPermission: params.requestPermission,
       // Stream plain CLI stdout into the chat as it arrives (ACP streams its own events).
-      onChunk: cli.aspMode === "acp" ? undefined : (chunk, stream) => {
+      onChunk: cli.deskLinkMode === "acp" ? undefined : (chunk, stream) => {
         if (stream === "stdout") emit({ type: "text", delta: chunk });
       },
     });
@@ -471,8 +471,8 @@ export async function testProviderConnection(
     if (provider.type === "local-demo") {
       return { ok: true, message: "Built-in CrewDesk engine ready.", discoveredModels: provider.models };
     }
-    if (provider.type === "asp-cli") {
-      return { ok: true, message: "ASP CLI bridge active." };
+    if (provider.type === "deskLink-cli") {
+      return { ok: true, message: "DeskLink CLI bridge active." };
     }
     if (provider.type === "ollama") {
       const base = (provider.baseUrl || "http://127.0.0.1:11434").replace(/\/$/, "");
@@ -520,7 +520,7 @@ export async function testProviderConnection(
 function generateLocalSmartReply(bot: Bot, userText: string, effort: ReasoningEffort): string {
   const isArabic = /[\u0600-\u06FF]/.test(userText);
   if (isArabic) {
-    return `تم استلام رسالتك بصفتي **${bot.name}** (${bot.title}) بمستوى تفكير \`${effort}\`.\n\nيمكنني التحكم في كمبيوتر البوت أو الكمبيوتر الشخصي (Host Computer Use)، إدارة المهام والـ CRM وإسناد مهام لك، أو التنفيذ عبر أي أداة CLI أو مزود AI مربوط عبر **ASP**.`;
+    return `تم استلام رسالتك بصفتي **${bot.name}** (${bot.title}) بمستوى تفكير \`${effort}\`.\n\nيمكنني التحكم في كمبيوتر البوت أو الكمبيوتر الشخصي (Host Computer Use)، إدارة المهام والـ CRM وإسناد مهام لك، أو التنفيذ عبر أي أداة CLI أو مزود AI مربوط عبر **DeskLink**.`;
   }
-  return `Received as **${bot.name}** (${bot.title}) with thinking effort \`${effort}\`.\n\nI can manage Tasks & CRM, assign follow-ups to you, control the Host PC or my isolated browser/terminal, or delegate through any configured AI provider / local CLI via **ASP**.`;
+  return `Received as **${bot.name}** (${bot.title}) with thinking effort \`${effort}\`.\n\nI can manage Tasks & CRM, assign follow-ups to you, control the Host PC or my isolated browser/terminal, or delegate through any configured AI provider / local CLI via **DeskLink**.`;
 }

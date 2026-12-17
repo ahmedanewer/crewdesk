@@ -12,7 +12,7 @@ export interface DiscoveredIde {
   command: string;
   installed: boolean;
   resolvedPath: string | null;
-  protocolSupport: "acp" | "mcp+asp" | "acp+asp";
+  protocolSupport: "acp" | "mcp+deskLink" | "acp+deskLink";
   configTargetPath: string;
   description: string;
   sampleConfig: string;
@@ -51,7 +51,7 @@ export async function discoverUserIdes(port = 43110): Promise<DiscoveredIde[]> {
         path.join(localAppData, "Programs", "Antigravity", "Antigravity.exe"),
         path.join(home, ".gemini", "antigravity"),
       ],
-      protocolSupport: "acp+asp",
+      protocolSupport: "acp+deskLink",
       configTargetPath: path.join(home, ".gemini", "antigravity", "mcp_config.json"),
       description: "Antigravity IDE — bind CrewDesk Bots + OpenCode ACP + all local models.",
       sampleConfig: JSON.stringify(
@@ -59,7 +59,7 @@ export async function discoverUserIdes(port = 43110): Promise<DiscoveredIde[]> {
           mcpServers: {
             crewdesk: {
               serverUrl: `http://127.0.0.1:${port}/api/acp/rpc`,
-              aspEndpoint: `http://127.0.0.1:${port}/api/asp/rpc`,
+              deskLinkEndpoint: `http://127.0.0.1:${port}/api/desklink/rpc`,
             },
           },
         },
@@ -75,9 +75,9 @@ export async function discoverUserIdes(port = 43110): Promise<DiscoveredIde[]> {
         path.join(localAppData, "Programs", "Microsoft VS Code", "Code.exe"),
         "C:\\Program Files\\Microsoft VS Code\\Code.exe",
       ],
-      protocolSupport: "mcp+asp",
+      protocolSupport: "mcp+deskLink",
       configTargetPath: path.join(home, ".vscode", "mcp.json"),
-      description: "Connect VS Code Copilot/Extensions to CrewDesk's Dual ACP+ASP server.",
+      description: "Connect VS Code Copilot/Extensions to CrewDesk's Dual ACP+DeskLink server.",
       sampleConfig: JSON.stringify(
         {
           servers: {
@@ -96,13 +96,13 @@ export async function discoverUserIdes(port = 43110): Promise<DiscoveredIde[]> {
       name: "Cursor IDE",
       command: "cursor",
       extraPaths: [path.join(localAppData, "Programs", "cursor", "Cursor.exe")],
-      protocolSupport: "mcp+asp",
+      protocolSupport: "mcp+deskLink",
       configTargetPath: path.join(home, ".cursor", "mcp.json"),
       description: "Bridge Cursor agents & Composer with CrewDesk teammates and CLIs.",
       sampleConfig: JSON.stringify(
         {
           mcpServers: {
-            crewdesk: { url: `http://127.0.0.1:${port}/api/asp/rpc` },
+            crewdesk: { url: `http://127.0.0.1:${port}/api/desklink/rpc` },
           },
         },
         null,
@@ -163,9 +163,9 @@ export async function discoverUserIdes(port = 43110): Promise<DiscoveredIde[]> {
       name: "Windsurf IDE",
       command: "windsurf",
       extraPaths: [path.join(localAppData, "Programs", "Windsurf", "Windsurf.exe")],
-      protocolSupport: "mcp+asp",
+      protocolSupport: "mcp+deskLink",
       configTargetPath: path.join(home, ".codeium", "windsurf", "mcp_config.json"),
-      description: "Connect Windsurf Cascade flows to CrewDesk ACP+ASP bridge.",
+      description: "Connect Windsurf Cascade flows to CrewDesk ACP+DeskLink bridge.",
       sampleConfig: JSON.stringify(
         { mcpServers: { crewdesk: { serverUrl: `http://127.0.0.1:${port}/api/acp/rpc` } } },
         null,

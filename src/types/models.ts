@@ -20,8 +20,8 @@ export type ProviderType =
   | "groq"
   | "ollama"
   | "custom-openai"
-  | "asp-cli"
-  | "asp-remote";
+  | "deskLink-cli"
+  | "deskLink-remote";
 
 export type ReasoningEffort = "minimal" | "low" | "medium" | "high" | "xhigh";
 
@@ -51,7 +51,7 @@ export interface Bot {
   providerId: string;
   model: string;
   cliId: string | null;
-  aspEndpointId: string | null;
+  deskLinkEndpointId: string | null;
   reasoningEffort: ReasoningEffort;
   timeoutSeconds: number;
   rateLimitPerMinute: number;
@@ -411,7 +411,7 @@ export interface DiscoveredCli {
   resolvedPath: string | null;
   installed: boolean;
   kind: "ai-agent" | "runtime" | "devtools" | "custom";
-  aspMode: "stdio-prompt" | "json-rpc" | "acp" | "shell";
+  deskLinkMode: "stdio-prompt" | "json-rpc" | "acp" | "shell";
   defaultArgs: string[];
   modelFlag: string;
   effortFlag: string;
@@ -428,17 +428,17 @@ export interface DiscoveredIde {
   command: string;
   installed: boolean;
   resolvedPath: string | null;
-  protocolSupport: "acp" | "mcp+asp" | "acp+asp";
+  protocolSupport: "acp" | "mcp+deskLink" | "acp+deskLink";
   configTargetPath: string;
   description: string;
   sampleConfig: string;
 }
 
-export interface AspEndpoint {
+export interface DeskLinkEndpoint {
   id: string;
   name: string;
   url: string;
-  protocol: "asp-http" | "asp-ws" | "acp-stdio";
+  protocol: "deskLink-http" | "deskLink-ws" | "acp-stdio";
   authTokenMasked: string;
   status: "connected" | "disconnected" | "error";
   capabilities: string[];
@@ -581,10 +581,10 @@ export interface AppSettings {
   theme: "light" | "dark";
   reviewerMode: "strict" | "balanced" | "autonomous";
   globalGuardrails: string;
-  aspServerEnabled: boolean;
-  protocolPreference?: "dual" | "acp" | "asp";
-  aspPort: number;
-  aspToken: string;
+  deskLinkServerEnabled: boolean;
+  protocolPreference?: "dual" | "acp" | "deskLink";
+  deskLinkPort: number;
+  deskLinkToken: string;
   defaultTimeoutSeconds: number;
   defaultRateLimitPerMinute: number;
   defaultReasoningEffort: ReasoningEffort;
@@ -617,7 +617,7 @@ export interface BootstrapData {
   providers: ProviderConfig[];
   clis: DiscoveredCli[];
   ides?: DiscoveredIde[];
-  aspEndpoints: AspEndpoint[];
+  deskLinkEndpoints: DeskLinkEndpoint[];
   plugins: PluginItem[];
   templates: BotTemplate[];
   skills?: AgencySkill[];

@@ -29,7 +29,7 @@ The idea is simple. An agent that can only talk is not much use. An agent that c
 - **Shared memory.** Chat, documents, standup transcripts and meeting notes all land in one company brain, so agents pick up context instead of asking again.
 - **Tasks, CRM and automations.** A kanban board agents can run, a contacts and deals pipeline, and simple event triggers.
 - **Standups and meetings.** Schedule a daily standup, start a meeting, or let an agent listen in on a Zoom / Meet / Teams call in its browser. Optional local text to speech, in English and Arabic.
-- **Bring your own model.** OpenAI, Anthropic, Google, xAI, DeepSeek, OpenRouter, Groq, a local Ollama model, any OpenAI-compatible endpoint, or a coding CLI already installed on your machine (Codex, Cursor, Antigravity, DeepSeek Harness) over the ASP / ACP protocols.
+- **Bring your own model.** OpenAI, Anthropic, Google, xAI, DeepSeek, OpenRouter, Groq, a local Ollama model, any OpenAI-compatible endpoint, or a coding CLI already installed on your machine (Codex, Cursor, Antigravity, DeepSeek Harness) over the DeskLink / ACP protocols.
 - **English and Arabic.** Full interface in both directions, including RTL layout.
 - **A local vault.** API keys and sessions are encrypted with AES-256-GCM on your machine, with per-agent access and an audit log.
 
@@ -103,7 +103,7 @@ Three processes, one app:
 - **The backend** (Express 5 + WebSocket + SQLite) holds every engine: the orchestrator that runs an agent turn, the sandboxed computer, the shared brain, the vault, the scheduler, standups and the protocol bridges.
 - **The React app** talks to it over REST and a live WebSocket feed, so a running agent streams its steps into the UI as they happen.
 
-Agents can call tools two ways: through the built-in engine, or through a local CLI you already have installed, spoken to over ASP/1.0 or ACP/1.0. The same server can also expose your agents to an editor like Zed or VS Code, so an IDE can hand work to the same crew.
+Agents can call tools two ways: through the built-in engine, or through a local CLI you already have installed, spoken to over DeskLink/1.0 or ACP/1.0. The same server can also expose your agents to an editor like Zed or VS Code, so an IDE can hand work to the same crew.
 
 ```text
 crewdesk/
@@ -117,7 +117,7 @@ crewdesk/
 │   ├── agents/              # Orchestrator, run stream, brain, permissions, scheduler
 │   ├── computer/            # Sandboxed agent computer and the browser driver
 │   ├── meetings/            # Standups, meetings, voices and the local voice sidecar
-│   ├── protocols/           # ASP/1.0 and ACP/1.0 clients, CLI and IDE discovery
+│   ├── protocols/           # DeskLink/1.0 and ACP/1.0 clients, CLI and IDE discovery
 │   ├── http/                # Router, request context and the six domain routers
 │   ├── storage/             # SQLite database, schema, seed and the skill catalog
 │   ├── skills/              # Built-in skill playbooks
@@ -149,7 +149,7 @@ crewdesk/
 npm test
 ```
 
-The suite runs against a real server on a temporary database. It covers onboarding, company isolation, the encrypted vault, the ASP CLI bridge, the reviewer gate, the agent computer, WebSocket streaming, voice calls, permission classification, ACP streaming and permission routing, group chat turn taking, and the skill catalog.
+The suite runs against a real server on a temporary database. It covers onboarding, company isolation, the encrypted vault, the DeskLink CLI bridge, the reviewer gate, the agent computer, WebSocket streaming, voice calls, permission classification, ACP streaming and permission routing, group chat turn taking, and the skill catalog.
 
 At the time of writing: **24 tests, 23 passing, 1 skipped.** The skipped one checks how Windows launches Electron-based CLI shims, so it only runs on Windows.
 
@@ -196,3 +196,9 @@ Add `--dry-run` to see what it would touch first, or `--slug yourname` if the lo
 <div align="center">
   <strong>CrewDesk</strong> · built and maintained by Ahmed Anwar
 </div>
+
+---
+
+## Credits
+
+The skill templates in the marketplace come from the public [agency-agents](https://github.com/msitarzewski/agency-agents) collection and are credited to it. Everything else in this repository, including the prompt playbooks, is written for CrewDesk.

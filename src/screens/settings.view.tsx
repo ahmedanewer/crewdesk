@@ -14,7 +14,7 @@ import {
 import { api } from "../api/client";
 import type {
   AppSettings,
-  AspEndpoint,
+  DeskLinkEndpoint,
   DiscoveredCli,
   DiscoveredIde,
   ProviderConfig,
@@ -27,23 +27,23 @@ interface SettingsViewProps {
   providers: ProviderConfig[];
   clis: DiscoveredCli[];
   ides?: DiscoveredIde[];
-  aspEndpoints: AspEndpoint[];
+  deskLinkEndpoints: DeskLinkEndpoint[];
   onRefresh: () => Promise<void>;
   onUpdateSettings: (patch: Partial<AppSettings>) => Promise<void>;
 }
 
-type SettingsTab = "asp" | "providers" | "guardrails";
+type SettingsTab = "deskLink" | "providers" | "guardrails";
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
   settings,
   providers,
   clis,
   ides = [],
-  aspEndpoints,
+  deskLinkEndpoints,
   onRefresh,
   onUpdateSettings,
 }) => {
-  const [tab, setTab] = useState<SettingsTab>("asp");
+  const [tab, setTab] = useState<SettingsTab>("deskLink");
 
   // CLI Test Runner (with direct Model & Thinking Effort control)
   const [selectedCliId, setSelectedCliId] = useState(
@@ -55,14 +55,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [cliTestEffort, setCliTestEffort] = useState<ReasoningEffort>(
     settings.defaultReasoningEffort || "medium"
   );
-  const [cliTestInput, setCliTestInput] = useState("echo ASP ready");
+  const [cliTestInput, setCliTestInput] = useState("echo DeskLink ready");
   const [cliTestOut, setCliTestOut] = useState<string | null>(null);
   const [cliRunning, setCliRunning] = useState(false);
 
-  // ASP + ACP Config local state
-  const [aspPort, setAspPort] = useState(String(settings.aspPort || 43110));
-  const [protocolPref, setProtocolPref] = useState<"dual" | "acp" | "asp">(settings.protocolPreference || "dual");
-  const [aspLocalToken, setAspLocalToken] = useState(settings.aspToken || "crewdesk-asp-local-token");
+  // DeskLink + ACP Config local state
+  const [deskLinkPort, setDeskLinkPort] = useState(String(settings.deskLinkPort || 43110));
+  const [protocolPref, setProtocolPref] = useState<"dual" | "acp" | "deskLink">(settings.protocolPreference || "dual");
+  const [deskLinkLocalToken, setDeskLinkLocalToken] = useState(settings.deskLinkToken || "crewdesk-deskLink-local-token");
   const [defaultTimeout, setDefaultTimeout] = useState(String(settings.defaultTimeoutSeconds || 60));
   const [defaultRateLimit, setDefaultRateLimit] = useState(String(settings.defaultRateLimitPerMinute || 20));
   const [defaultEffort, setDefaultEffort] = useState<ReasoningEffort>(settings.defaultReasoningEffort || "medium");
@@ -82,10 +82,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [customCliMode, setCustomCliMode] = useState<"stdio-prompt" | "json-rpc" | "acp" | "shell">("acp");
   const [customCliArgs, setCustomCliArgs] = useState("");
 
-  // Add External ASP Endpoint
-  const [aspName, setAspName] = useState("");
-  const [aspUrl, setAspUrl] = useState("");
-  const [aspToken, setAspToken] = useState("");
+  // Add External DeskLink endpoint
+  const [deskLinkName, setDeskLinkName] = useState("");
+  const [deskLinkUrl, setDeskLinkUrl] = useState("");
+  const [deskLinkToken, setDeskLinkToken] = useState("");
 
   // Provider editing state
   const [editingKeys, setEditingKeys] = useState<Record<string, { apiKey: string; baseUrl: string; defaultModel: string }>>({});
@@ -131,22 +131,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-xs font-medium text-[var(--text-secondary)]">
-              Dual ACP + ASP/1.0 · Universal IDE, CLI &amp; Model Hub
+              Dual ACP + DeskLink/1.0 · Universal IDE, CLI &amp; Model Hub
             </div>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">Settings</h1>
           </div>
 
           <div className="flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
-            <TabPill active={tab === "asp"} onClick={() => setTab("asp")} icon={<Terminal className="h-3.5 w-3.5" />} label="ACP + ASP • IDEs & CLIs" />
+            <TabPill active={tab === "deskLink"} onClick={() => setTab("deskLink")} icon={<Terminal className="h-3.5 w-3.5" />} label="ACP + DeskLink • IDEs & CLIs" />
             <TabPill active={tab === "providers"} onClick={() => setTab("providers")} icon={<Cpu className="h-3.5 w-3.5" />} label="AI Providers" />
             <TabPill active={tab === "guardrails"} onClick={() => setTab("guardrails")} icon={<Shield className="h-3.5 w-3.5" />} label="Guardrails & General" />
           </div>
         </div>
 
-        {/* TAB 1: ACP + ASP, IDEs & USER CLIs */}
-        {tab === "asp" && (
+        {/* TAB 1: ACP + DeskLink, IDEs & USER CLIs */}
+        {tab === "deskLink" && (
           <div className="space-y-6">
-            {/* Dual ACP + ASP Host Configuration & Limits */}
+            {/* Dual ACP + DeskLink Host Configuration & Limits */}
             <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -154,21 +154,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <Network className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold">Dual ACP + ASP/1.0 Protocol Bridge, Timeout &amp; Rate Limit</div>
+                    <div className="text-sm font-semibold">Dual ACP + DeskLink/1.0 Protocol Bridge, Timeout &amp; Rate Limit</div>
                     <div dir="ltr" className="font-mono text-[11px] text-[var(--text-secondary)]">
-                      ACP RPC: http://127.0.0.1:{aspPort}/api/acp/rpc · ASP RPC: http://127.0.0.1:{aspPort}/api/asp/rpc · WS: ws://127.0.0.1:{aspPort}/ws
+                      ACP RPC: http://127.0.0.1:{deskLinkPort}/api/acp/rpc · DeskLink RPC: http://127.0.0.1:{deskLinkPort}/api/desklink/rpc · WS: ws://127.0.0.1:{deskLinkPort}/ws
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <select
                     value={protocolPref}
-                    onChange={(e) => setProtocolPref(e.target.value as "dual" | "acp" | "asp")}
+                    onChange={(e) => setProtocolPref(e.target.value as "dual" | "acp" | "deskLink")}
                     className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium outline-none"
                   >
-                    <option value="dual">Mode: Dual (ACP + ASP)</option>
+                    <option value="dual">Mode: Dual (ACP + DeskLink)</option>
                     <option value="acp">Mode: ACP (Agent Client Protocol)</option>
-                    <option value="asp">Mode: ASP/1.0 Only</option>
+                    <option value="deskLink">Mode: DeskLink/1.0 Only</option>
                   </select>
                   <button
                     onClick={() => void api.discoverClis().then(onRefresh)}
@@ -182,20 +182,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
                 <div>
-                  <label className="mb-1 block font-medium text-[var(--text-secondary)]">ASP Port</label>
+                  <label className="mb-1 block font-medium text-[var(--text-secondary)]">DeskLink port</label>
                   <input
                     type="number"
-                    value={aspPort}
-                    onChange={(e) => setAspPort(e.target.value)}
+                    value={deskLinkPort}
+                    onChange={(e) => setDeskLinkPort(e.target.value)}
                     className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-medium text-[var(--text-secondary)]">ASP Token</label>
+                  <label className="mb-1 block font-medium text-[var(--text-secondary)]">DeskLink token</label>
                   <input
                     type="password"
-                    value={aspLocalToken}
-                    onChange={(e) => setAspLocalToken(e.target.value)}
+                    value={deskLinkLocalToken}
+                    onChange={(e) => setDeskLinkLocalToken(e.target.value)}
                     className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono outline-none"
                   />
                 </div>
@@ -290,9 +290,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <button
                   onClick={() =>
                     void onUpdateSettings({
-                      aspPort: Number(aspPort || 43110),
+                      deskLinkPort: Number(deskLinkPort || 43110),
                       protocolPreference: protocolPref,
-                      aspToken: aspLocalToken,
+                      deskLinkToken: deskLinkLocalToken,
                       defaultTimeoutSeconds: Number(defaultTimeout || 60),
                       defaultRateLimitPerMinute: Number(defaultRateLimit || 20),
                       defaultReasoningEffort: defaultEffort,
@@ -311,7 +311,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            {/* Discovered User IDEs (1-Click ACP + ASP Integration) */}
+            {/* Discovered User IDEs (1-Click ACP + DeskLink Integration) */}
             {ides.length > 0 && (
               <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 text-xs">
                 <div className="flex items-center justify-between">
@@ -320,7 +320,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       Local IDEs &amp; Editors ({ides.filter((i) => i.installed).length} detected)
                     </h2>
                     <p className="text-xs text-[var(--text-secondary)]">
-                      Bridge your local IDEs with CrewDesk Bots, OpenCode ACP, local CLIs, and all AI models over ACP &amp; ASP.
+                      Bridge your local IDEs with CrewDesk Bots, OpenCode ACP, local CLIs, and all AI models over ACP &amp; DeskLink.
                     </p>
                   </div>
                   {ideSyncMsg && (
@@ -400,7 +400,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     Discovered User CLIs ({installedClis.length} installed / {clis.length} scanned)
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    Bind any Bot to these CLIs via "ASP User CLI Bridge" or invoke them via ASP JSON-RPC.
+                    Bind any Bot to these CLIs via "DeskLink CLI Bridge" or invoke them via DeskLink JSON-RPC.
                   </p>
                 </div>
               </div>
@@ -425,7 +425,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         )}
                         <span className="font-semibold">{cli.name}</span>
                         <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
-                          {cli.aspMode}
+                          {cli.deskLinkMode}
                         </span>
                       </div>
                       <div className="mt-1 truncate font-mono text-[11px] text-[var(--text-secondary)]">
@@ -475,7 +475,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 ))}
               </div>
 
-              {/* ASP CLI Direct Model & Thinking Effort Runner */}
+              {/* DeskLink CLI Direct Model & Thinking Effort Runner */}
               <div className="mt-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
                 <div className="mb-2 text-xs font-semibold">
                   Direct CLI Execution (Model &amp; Thinking Difficulty Control)
@@ -501,11 +501,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <input
                     value={cliTestModel}
                     onChange={(e) => setCliTestModel(e.target.value)}
-                    list="asp-cli-models"
+                    list="deskLink-cli-models"
                     placeholder="Model (e.g. sonnet, gpt-4.1, llama3.2)"
                     className="w-44 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs outline-none"
                   />
-                  <datalist id="asp-cli-models">
+                  <datalist id="deskLink-cli-models">
                     {(selectedCliObj?.supportedModels || []).map((m) => (
                       <option key={m} value={m} />
                     ))}
@@ -527,7 +527,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <input
                     value={cliTestInput}
                     onChange={(e) => setCliTestInput(e.target.value)}
-                    placeholder="Prompt or command to send via ASP..."
+                    placeholder="Prompt or command to send via DeskLink..."
                     className="min-w-[200px] flex-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs outline-none"
                   />
                   <button
@@ -567,7 +567,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 >
                   <option value="acp">acp (Agent Client Protocol)</option>
                   <option value="stdio-prompt">stdio-prompt</option>
-                  <option value="json-rpc">json-rpc (ASP)</option>
+                  <option value="json-rpc">json-rpc (DeskLink)</option>
                   <option value="shell">shell</option>
                 </select>
                 <input
@@ -583,7 +583,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       name: customCliName.trim(),
                       command: customCliCmd.trim(),
                       kind: "custom",
-                      aspMode: customCliMode,
+                      deskLinkMode: customCliMode,
                       defaultArgs: customCliArgs
                         .split(",")
                         .map((s) => s.trim())
@@ -603,44 +603,44 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            {/* External ASP Endpoints */}
+            {/* External DeskLink endpoints */}
             <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-              <h2 className="text-base font-semibold">External ASP / ACP Endpoints</h2>
+              <h2 className="text-base font-semibold">External DeskLink / ACP Endpoints</h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Connect remote ASP agent servers so any CrewDesk teammate can delegate directly over ASP JSON-RPC.
+                Connect remote DeskLink agent servers so any CrewDesk teammate can delegate directly over DeskLink JSON-RPC.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <input
-                  value={aspName}
-                  onChange={(e) => setAspName(e.target.value)}
+                  value={deskLinkName}
+                  onChange={(e) => setDeskLinkName(e.target.value)}
                   placeholder="Endpoint Name"
                   className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs outline-none"
                 />
                 <input
-                  value={aspUrl}
-                  onChange={(e) => setAspUrl(e.target.value)}
-                  placeholder="http://127.0.0.1:8090/asp/rpc"
+                  value={deskLinkUrl}
+                  onChange={(e) => setDeskLinkUrl(e.target.value)}
+                  placeholder="http://127.0.0.1:8090/deskLink/rpc"
                   className="min-w-[240px] flex-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono text-xs outline-none"
                 />
                 <input
                   type="password"
-                  value={aspToken}
-                  onChange={(e) => setAspToken(e.target.value)}
+                  value={deskLinkToken}
+                  onChange={(e) => setDeskLinkToken(e.target.value)}
                   placeholder="Bearer Token (optional)"
                   className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs outline-none"
                 />
                 <button
                   onClick={async () => {
-                    if (!aspName.trim() || !aspUrl.trim()) return;
-                    await api.upsertAspEndpoint({
-                      name: aspName.trim(),
-                      url: aspUrl.trim(),
-                      protocol: "asp-http",
-                      authToken: aspToken.trim(),
+                    if (!deskLinkName.trim() || !deskLinkUrl.trim()) return;
+                    await api.upsertDeskLinkEndpoint({
+                      name: deskLinkName.trim(),
+                      url: deskLinkUrl.trim(),
+                      protocol: "deskLink-http",
+                      authToken: deskLinkToken.trim(),
                     });
-                    setAspName("");
-                    setAspUrl("");
-                    setAspToken("");
+                    setDeskLinkName("");
+                    setDeskLinkUrl("");
+                    setDeskLinkToken("");
                     await onRefresh();
                   }}
                   className="rounded-full bg-[var(--text-primary)] px-4 py-1.5 text-xs font-medium text-[var(--bg-surface)]"
@@ -649,9 +649,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 </button>
               </div>
 
-              {aspEndpoints.length > 0 && (
+              {deskLinkEndpoints.length > 0 && (
                 <div className="mt-3 space-y-2">
-                  {aspEndpoints.map((ep) => (
+                  {deskLinkEndpoints.map((ep) => (
                     <div
                       key={ep.id}
                       className="flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs"
@@ -671,7 +671,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           {ep.status}
                         </span>
                         <button
-                          onClick={() => void api.deleteAspEndpoint(ep.id).then(onRefresh)}
+                          onClick={() => void api.deleteDeskLinkEndpoint(ep.id).then(onRefresh)}
                           className="text-[var(--text-secondary)] hover:text-red-600"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -712,7 +712,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       </div>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
-                          prov.hasApiKey || prov.type === "local-demo" || prov.type === "asp-cli" || prov.type === "ollama"
+                          prov.hasApiKey || prov.type === "local-demo" || prov.type === "deskLink-cli" || prov.type === "ollama"
                             ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                             : "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
                         }`}
@@ -751,7 +751,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     </div>
 
                     <div className="mt-3 space-y-2">
-                      {prov.type !== "local-demo" && prov.type !== "asp-cli" && (
+                      {prov.type !== "local-demo" && prov.type !== "deskLink-cli" && (
                         <>
                           <input
                             value={draft.baseUrl}

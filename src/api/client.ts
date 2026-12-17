@@ -2,7 +2,7 @@ import type {
   AgencySkill,
   AppSettings,
   ApprovalRequest,
-  AspEndpoint,
+  DeskLinkEndpoint,
   AutomationRule,
   BootstrapData,
   Bot,
@@ -337,7 +337,7 @@ export const api = {
     }),
   endVoiceCall: (callId: string) => req<VoiceCallSession>(`/calls/${callId}/end`, { method: "POST" }),
 
-  // Providers, Live Model Sync, User CLIs & ASP Protocol
+  // Providers, Live Model Sync, User CLIs & DeskLink protocol
   upsertProvider: (body: Partial<ProviderConfig> & { apiKey?: string }) =>
     req<ProviderConfig[]>("/providers", { method: "POST", body: JSON.stringify(body) }),
   testProvider: (id: string) =>
@@ -375,17 +375,17 @@ export const api = {
     }),
   executeComposioTool: (toolSlug: string, args: Record<string, unknown>) =>
     req<unknown>("/composio/execute", { method: "POST", body: JSON.stringify({ toolSlug, arguments: args }) }),
-  discoverClis: () => req<DiscoveredCli[]>("/asp/clis"),
-  addCustomCli: (body: { name: string; command: string; kind: string; aspMode: string; defaultArgs: string[]; modelFlag?: string; effortFlag?: string; supportedModels?: string[]; description: string }) =>
-    req<DiscoveredCli[]>("/asp/clis/custom", { method: "POST", body: JSON.stringify(body) }),
-  deleteCustomCli: (id: string) => req<DiscoveredCli[]>(`/asp/clis/custom/${id}`, { method: "DELETE" }),
+  discoverClis: () => req<DiscoveredCli[]>("/deskLink/clis"),
+  addCustomCli: (body: { name: string; command: string; kind: string; deskLinkMode: string; defaultArgs: string[]; modelFlag?: string; effortFlag?: string; supportedModels?: string[]; description: string }) =>
+    req<DiscoveredCli[]>("/deskLink/clis/custom", { method: "POST", body: JSON.stringify(body) }),
+  deleteCustomCli: (id: string) => req<DiscoveredCli[]>(`/deskLink/clis/custom/${id}`, { method: "DELETE" }),
   execCli: (
     cliId: string,
     input: string,
     opts?: { cwd?: string; model?: string; reasoningEffort?: ReasoningEffort; timeoutSeconds?: number }
   ) =>
     req<{ exitCode: number; stdout: string; stderr: string; durationMs: number; commandLine: string }>(
-      "/asp/clis/exec",
+      "/deskLink/clis/exec",
       { method: "POST", body: JSON.stringify({ cliId, input, ...opts }) }
     ),
 
@@ -404,9 +404,9 @@ export const api = {
     req<AutomationRule>(`/automations/${id}`, { method: "PATCH", body: JSON.stringify(patch) }),
   runAutomation: (id: string) => req<AutomationRule>(`/automations/${id}/run`, { method: "POST" }),
   deleteAutomation: (id: string) => req<{ ok: boolean }>(`/automations/${id}`, { method: "DELETE" }),
-  upsertAspEndpoint: (body: Partial<AspEndpoint> & { authToken?: string }) =>
-    req<AspEndpoint[]>("/asp/endpoints", { method: "POST", body: JSON.stringify(body) }),
-  deleteAspEndpoint: (id: string) => req<{ ok: boolean }>(`/asp/endpoints/${id}`, { method: "DELETE" }),
+  upsertDeskLinkEndpoint: (body: Partial<DeskLinkEndpoint> & { authToken?: string }) =>
+    req<DeskLinkEndpoint[]>("/deskLink/endpoints", { method: "POST", body: JSON.stringify(body) }),
+  deleteDeskLinkEndpoint: (id: string) => req<{ ok: boolean }>(`/deskLink/endpoints/${id}`, { method: "DELETE" }),
 
   // Brain, Documents, voices, standup
   getBrain: (q = "", kind = "") =>
@@ -437,7 +437,7 @@ export const api = {
     req<MeetingSession>("/standup/start", { method: "POST", body: JSON.stringify(body) }),
   stopStandup: (id: string) => req<{ ok: boolean }>(`/standup/${id}/stop`, { method: "POST" }),
 
-  // Settings & ACP+ASP IDE Bridge
+  // Settings & ACP+DeskLink IDE Bridge
   updateSettings: (patch: Partial<AppSettings>) =>
     req<AppSettings>("/settings", { method: "PATCH", body: JSON.stringify(patch) }),
   syncIdeConfig: (ideId: string) =>

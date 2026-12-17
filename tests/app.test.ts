@@ -48,7 +48,7 @@ after(async () => {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
-describe("CrewDesk Full-Stack: Clean Onboarding, Multi-Company, Tasks, CRM, ASP & Computer", () => {
+describe("CrewDesk Full-Stack: Clean Onboarding, Multi-Company, Tasks, CRM, DeskLink & Computer", () => {
   it("boots completely clean with zero dummy data", async () => {
     const res = await fetch(`${baseUrl}/api/bootstrap`);
     assert.equal(res.status, 200);
@@ -70,7 +70,7 @@ describe("CrewDesk Full-Stack: Clean Onboarding, Multi-Company, Tasks, CRM, ASP 
     assert.equal(data.crmContacts.length, 0);
     assert.equal(data.vaultEntries.length, 0);
     assert.equal(data.settings.onboardingCompleted, false);
-    assert.ok(data.providers.some((p) => p.id === "asp-cli"));
+    assert.ok(data.providers.some((p) => p.id === "deskLink-cli"));
     assert.ok(data.templates.length >= 6);
   });
 
@@ -179,7 +179,7 @@ describe("CrewDesk Full-Stack: Clean Onboarding, Multi-Company, Tasks, CRM, ASP 
     await fetch(`${baseUrl}/api/companies/${company1Id}/select`, { method: "POST" });
   });
 
-  it("encrypts vault secrets, exposes ASP/1.0 CLI bridge, Reviewer gate, and Bot Computer", async () => {
+  it("encrypts vault secrets, exposes DeskLink/1.0 CLI bridge, Reviewer gate, and Bot Computer", async () => {
     const vRes = await fetch(`${baseUrl}/api/vault`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -194,19 +194,19 @@ describe("CrewDesk Full-Stack: Clean Onboarding, Multi-Company, Tasks, CRM, ASP 
     const entry = (await vRes.json()) as { secretMasked: string };
     assert.ok(!entry.secretMasked.includes("987654321secret"));
 
-    const execRes = await fetch(`${baseUrl}/api/asp/rpc`, {
+    const execRes = await fetch(`${baseUrl}/api/desklink/rpc`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         jsonrpc: "2.0",
         id: 1,
-        method: "asp.cli.exec",
-        params: { cliId: "cli-node", input: "console.log('asp-clean-ok')" },
+        method: "deskLink.cli.exec",
+        params: { cliId: "cli-node", input: "console.log('deskLink-clean-ok')" },
       }),
     });
     const execJson = (await execRes.json()) as { result: { exitCode: number; stdout: string } };
     assert.equal(execJson.result.exitCode, 0);
-    assert.match(execJson.result.stdout, /asp-clean-ok/);
+    assert.match(execJson.result.stdout, /deskLink-clean-ok/);
 
     // Risky request: the run pauses on an inline permission step until the human decides.
     const sendPromise = fetch(`${baseUrl}/api/messages/bot/${bot1Id}`, {
@@ -426,7 +426,7 @@ describe("CrewDesk Full-Stack: Clean Onboarding, Multi-Company, Tasks, CRM, ASP 
     const endRes = await fetch(`${baseUrl}/api/calls/${call.id}/end`, { method: "POST" });
     assert.equal(endRes.status, 200);
 
-    // 6. Dual ACP + ASP Server & IDE Discovery
+    // 6. Dual ACP + DeskLink Server & IDE Discovery
     const idesRes = await fetch(`${baseUrl}/api/ides`);
     assert.equal(idesRes.status, 200);
     const ides = (await idesRes.json()) as Array<{ id: string; name: string }>;
@@ -676,7 +676,7 @@ describe("ACP client against a mock ACP agent (stdio JSON-RPC)", () => {
     for (const [id, tailArgs] of Object.entries(expected)) {
       const c = clis.find((x) => x.id === id);
       assert.ok(c, `${id} is listed`);
-      assert.equal(c.aspMode, "acp");
+      assert.equal(c.deskLinkMode, "acp");
       assert.deepEqual(c.defaultArgs.slice(c.defaultArgs.length - tailArgs.length), tailArgs);
       if (!c.installed) assert.ok(c.installHint, `${id} explains how to install it`);
     }
@@ -747,7 +747,7 @@ describe("Group chat: members discuss proactively toward the goal", () => {
       name: "Mock Group Agent",
       command: process.execPath,
       kind: "ai-agent",
-      aspMode: "stdio-prompt",
+      deskLinkMode: "stdio-prompt",
       defaultArgs: [GROUP_AGENT],
       modelFlag: "",
       effortFlag: "",
@@ -760,7 +760,7 @@ describe("Group chat: members discuss proactively toward the goal", () => {
       ["Quiet", "Silent observer"],
       ["Newbie", "Support specialist"],
     ]) {
-      const b = gHandle.db.createBot({ name, title, companyId, providerId: "asp-cli", cliId: "cli-mockgroup" });
+      const b = gHandle.db.createBot({ name, title, companyId, providerId: "deskLink-cli", cliId: "cli-mockgroup" });
       bots[name] = { id: b.id, name };
     }
   });
