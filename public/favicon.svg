@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgFill" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+    <linearGradient id="aurora" x1="28" y1="24" x2="228" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="48%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="58" fill="url(#bgFill)" />
+  <rect x="14" y="14" width="228" height="228" rx="56" stroke="url(#aurora)" stroke-width="6" />
+  <path
+    d="M128 66L176 112L152 174H104L80 112L128 66Z"
+    fill="url(#aurora)"
+    fill-opacity="0.28"
+    stroke="#FFFFFF"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M128 96V144M108 116L128 96L148 116"
+    stroke="#FFFFFF"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="62" cy="128" r="11" fill="#38BDF8" />
+  <circle cx="194" cy="128" r="11" fill="#34D399" />
+</svg>
