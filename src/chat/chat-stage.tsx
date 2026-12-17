@@ -203,7 +203,7 @@ export const ChatStage: React.FC<ChatStageProps> = ({
               <>
                 <button
                   onClick={() => void onCallBot(bot.id)}
-                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 px-2.5 py-1 text-xs font-medium text-[var(--accent-primary)] transition hover:bg-[var(--accent-primary)]/20"
                   title={t.callMe}
                 >
                   <PhoneCall className="h-3.5 w-3.5 shrink-0" />
@@ -492,8 +492,8 @@ export const ChatStage: React.FC<ChatStageProps> = ({
           {!streamingNow && (sending || (bot && bot.status !== "idle")) && (
             <div className="flex items-center gap-2 pl-1 pt-1 text-xs font-medium text-[var(--text-secondary)]">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
               <span>
                 {sending
@@ -641,7 +641,7 @@ const RichMessageText: React.FC<{ text: string }> = ({ text }) => {
                   {tokens.map((tok, j) => {
                     if (tok.startsWith("@")) {
                       return (
-                        <bdi key={j} className="font-medium text-blue-500">
+                        <bdi key={j} className="font-medium text-orange-700 dark:text-orange-300">
                           {tok}
                         </bdi>
                       );

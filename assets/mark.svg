@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="CrewDesk">
+  <!-- CrewDesk mark: three crew members at one desk -->
+  <rect x="40" y="184" width="176" height="12" rx="6" fill="#C2410C"/>
+  <circle cx="74" cy="126" r="13" fill="#8A7E6E"/>
+  <rect x="62" y="144" width="24" height="40" rx="12" fill="#8A7E6E"/>
+  <circle cx="128" cy="86" r="15" fill="#C2410C"/>
+  <rect x="114" y="106" width="28" height="78" rx="14" fill="#C2410C"/>
+  <circle cx="182" cy="114" r="13" fill="#8A7E6E"/>
+  <rect x="170" y="132" width="24" height="52" rx="12" fill="#8A7E6E"/>
+</svg>

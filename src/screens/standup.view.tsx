@@ -338,7 +338,7 @@ export const StandupView: React.FC<Props> = ({ language, meetings, bots, userNam
               accent="#60a5fa"
               label={userSpeaking ? (secondsLeft ? `${tr("Your turn", "دورك")} · ${secondsLeft}s` : tr("Speaking", "يتحدث")) : ""}
             >
-              <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-sky-500 text-3xl font-semibold text-white">
+              <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-orange-700 text-3xl font-semibold text-white">
                 {(userName || "Y").slice(0, 1).toUpperCase()}
               </div>
             </Tile>
@@ -348,7 +348,7 @@ export const StandupView: React.FC<Props> = ({ language, meetings, bots, userNam
           <div className="mx-auto mt-3 min-h-[3.2rem] w-full max-w-3xl rounded-xl bg-black/60 px-4 py-2.5 text-center text-white" dir={meeting?.lang === "ar" ? "rtl" : "ltr"}>
             {caption ? (
               <>
-                <span className="me-2 text-xs font-semibold text-sky-300">{caption.speaker}</span>
+                <span className="me-2 text-xs font-semibold text-orange-300">{caption.speaker}</span>
                 <span className="text-sm leading-relaxed">{caption.text}</span>
               </>
             ) : (
@@ -508,7 +508,7 @@ const Tile: React.FC<{
   >
     <div style={{ transform: speaking ? `scale(${1 + level * 0.25})` : "scale(1)", transition: "transform 80ms" }}>{children}</div>
     {speaking && (
-      <div className="absolute end-3 top-3 flex h-6 w-6 items-end justify-center gap-[2px] rounded-full bg-sky-500 p-1.5">
+      <div className="absolute end-3 top-3 flex h-6 w-6 items-end justify-center gap-[2px] rounded-full bg-orange-700 p-1.5">
         {[0.5, 1, 0.65].map((k, i) => (
           <span key={i} className="w-[3px] rounded bg-white" style={{ height: `${30 + level * 70 * k}%`, transition: "height 70ms" }} />
         ))}

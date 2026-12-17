@@ -83,8 +83,8 @@ export const TitleBar: React.FC<TitleBarProps> = ({
 
         <button
           onClick={onOpenSettings}
-          className="flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition hover:border-indigo-500/30 hover:text-[var(--text-primary)]"
-          title="ASP Protocol & Discovered User CLIs"
+          className="flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition hover:border-orange-600/30 hover:text-[var(--text-primary)]"
+          title="Protocol & local CLIs"
         >
           <Terminal className="h-3 w-3 text-emerald-500" />
           <span>{installedClisCount} CLIs</span>

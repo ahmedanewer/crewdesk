@@ -255,7 +255,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
     : [
         `Creating "${companyName || "your company"}" workspace & encrypted Vault...`,
         `Hiring ${selectedIds.length + (customBotName.trim() ? 1 : 0)} ready-to-use AI teammates with agency-agents skills...`,
-        `Opening #hq-war-room group channel & syncing teammates...`,
+        `Opening #hq-front-room and syncing the crew...`,
         `Queueing kickoff tasks & preparing your Command Center...`,
       ];
 
@@ -276,8 +276,8 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               <div className="text-[11px] text-[var(--text-secondary)]">
                 {step === "building"
                   ? isAr
-                    ? "نبني شركتك أمام عينيك الآن..."
-                    : "Building your company right before your eyes..."
+                    ? "بنجهز مكتبك الآن..."
+                    : "Setting up your desk..."
                   : isAr
                   ? `إعداد سريع · الخطوة ${step} من 2`
                   : `Zero-Friction Setup · Step ${step} of 2`}
@@ -311,19 +311,19 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
           <div className="mt-6 space-y-5">
             <div>
               <h1 className="text-xl font-bold tracking-tight">
-                {isAr ? "ابنِ شركتك بالذكاء الاصطناعي في دقيقة" : "Build your AI-powered company in 60 seconds"}
+                {isAr ? "فريقك جاهز في دقيقة تقريباً" : "Your crew, ready in about a minute"}
               </h1>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 {isAr
-                  ? "لا داعي للتوهان في الإعدادات المعقدة. اكتب اسم شركتك ونوعها وسنجهز لك الفريق والغرفة والمهام تلقائياً."
-                  : "Skip complex setup. Name your company and pick its focus — we'll assemble your team, war room, and kickoff tasks automatically."}
+                  ? "من غير إعدادات طويلة. اكتب اسم مساحة العمل واختر مجالها، والبوتات والغرفة وأول المهام تظهر لوحدها."
+                  : "No long setup. Name the workspace, choose what it does, and the bots, the room and the first tasks appear on their own."}
               </p>
             </div>
 
             {/* Company Presets */}
             <div>
               <label className="mb-2 block text-xs font-semibold text-[var(--text-secondary)]">
-                {isAr ? "ما نوع شركتك؟ (نرشح لك الفريق المناسب تلقائياً)" : "What kind of company are you building?"}
+                {isAr ? "مساحة العمل دي بتعمل إيه؟" : "What does this workspace do?"}
               </label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {COMPANY_PRESETS.map((p) => {
@@ -353,30 +353,30 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
-                  {isAr ? "اسم الشركة *" : "Company Name *"}
+                  {isAr ? "اسم مساحة العمل *" : "Workspace name *"}
                 </label>
                 <input
                   required
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder={isAr ? "مثال: شركة نوفا للتقنية" : "e.g. Nova Studio"}
+                  placeholder={isAr ? "مثال: شركة هاربر للتقنية" : "e.g. Harbor Labs"}
                   className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--text-primary)]"
                 />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
-                  {isAr ? "اسمك (المؤسس / المدير)" : "Your Name"}
+                  {isAr ? "اسمك" : "Your name"}
                 </label>
                 <input
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
-                  placeholder={isAr ? "مثال: أحمد" : "e.g. Alex"}
+                  placeholder={isAr ? "مثال: عمر" : "e.g. Omar"}
                   className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--text-primary)]"
                 />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
-                  {isAr ? "المجال / التخصص" : "Industry / Focus"}
+                  {isAr ? "المجال" : "Field"}
                 </label>
                 <input
                   value={industry}
@@ -386,7 +386,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
-                  {isAr ? "لون الهوية" : "Brand Color"}
+                  {isAr ? "لون التمييز" : "Accent colour"}
                 </label>
                 <div className="flex items-center gap-2 pt-1">
                   {COMPANY_COLORS.map((c) => (
@@ -409,27 +409,27 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               <div className="flex items-start gap-2.5">
                 <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
                 <div>
-                  <div className="text-xs font-semibold">{isAr ? "بوتات بمهارات متعددة" : "Multi-Skill Bots"}</div>
+                  <div className="text-xs font-semibold">{isAr ? "بوتات بمهارات مختلطة" : "Mixed-skill bots"}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">
-                    {isAr ? "أكثر من 280 مهارة جاهزة ويمكنك دمجها في أي بوت." : "280+ agency skills ready to hire or combine."}
+                    {isAr ? "أكثر من 280 مهارة توظفها زي ما هي أو تدمجها." : "280+ skills you can hire as-is or blend."}
                   </div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" />
                 <div>
-                  <div className="text-xs font-semibold">{isAr ? "غرفة عمليات ومهام" : "War Room & Tasks"}</div>
+                  <div className="text-xs font-semibold">{isAr ? "غرفة مشتركة ومهام" : "Shared room and tasks"}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">
-                    {isAr ? "الفريق يتناقش وينفذ المهام أمامك لحظة بلحظة." : "Teammates collaborate in channels & execute tasks."}
+                    {isAr ? "الفريق يتكلم في غرفة واحدة وينفذ الشغل." : "The crew talks in one room and runs the work."}
                   </div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <div>
-                  <div className="text-xs font-semibold">{isAr ? "أمان وموافقات" : "Safe Approvals"}</div>
+                  <div className="text-xs font-semibold">{isAr ? "ولا حاجة من غير موافقتك" : "Nothing without a yes"}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">
-                    {isAr ? "أي إرسال أو شراء أو حذف ينتظر موافقتك." : "External sends, purchases & deletes wait for your yes."}
+                    {isAr ? "الإرسال والشراء والحذف يقفوا مستنيينك." : "Sends, purchases and deletes stop and wait for you."}
                   </div>
                 </div>
               </div>
@@ -445,7 +445,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                 <div className="flex items-center gap-2">
                   <Cpu className="h-4 w-4 text-[var(--text-secondary)]" />
                   <span className="font-medium">
-                    {isAr ? "محرك الذكاء الاصطناعي:" : "AI Engine:"}{" "}
+                    {isAr ? "المحرك:" : "Engine:"}{" "}
                     <strong className="text-[var(--text-primary)]">
                       {selectedProvider?.name || "CrewDesk Engine"}
                     </strong>
@@ -507,7 +507,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                         type="password"
                         value={apiKey}
                         onChange={(e) => setApiKey(e.target.value)}
-                        placeholder={`${selectedProvider.name} API Key (${isAr ? "اختياري الآن" : "optional now"})`}
+                        placeholder={`${selectedProvider.name} API Key (${isAr ? "تقدر تعديه" : "can skip"})`}
                         className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs outline-none"
                       />
                     )}
@@ -522,7 +522,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                 onClick={() => setStep(2)}
                 className="flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold text-[var(--bg-surface)] disabled:opacity-40"
               >
-                <span>{isAr ? "اختر فريق البوتات" : "Choose Your AI Team"}</span>
+                <span>{isAr ? "اختر أول فريق" : "Pick the first crew"}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -555,7 +555,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                 <input
                   value={skillSearch}
                   onChange={(e) => setSkillSearch(e.target.value)}
-                  placeholder={isAr ? "ابحث في 280+ بوت ومهارة (مبيعات، برمجة، تصميم...)" : "Search 280+ ready bots & skills..."}
+                  placeholder={isAr ? "ابحث في 280+ دور ومهارة..." : "Search 280+ roles and skills..."}
                   className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-2 pr-3 pl-9 text-xs outline-none focus:border-[var(--text-primary)]"
                 />
               </div>
@@ -566,7 +566,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               >
                 {departments.map((d) => (
                   <option key={d} value={d}>
-                    {d === "All" ? (isAr ? "كل الأقسام" : "All Departments") : d}
+                    {d === "All" ? (isAr ? "كل المجالات" : "Every field") : d}
                   </option>
                 ))}
               </select>
@@ -612,7 +612,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
               >
                 <span className="flex items-center gap-1.5">
                   <Plus className="h-3.5 w-3.5" />
-                  {isAr ? "أضف بوت مخصص بأكثر من مهارة (اختياري)" : "Add a Custom Multi-Skill Bot (optional)"}
+                  {isAr ? "ابني بوت من كذا مهارة (اختياري)" : "Build a bot from several skills (optional)"}
                 </span>
                 {showCustomBot ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
               </button>
@@ -623,18 +623,18 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                     <input
                       value={customBotName}
                       onChange={(e) => setCustomBotName(e.target.value)}
-                      placeholder={isAr ? "اسم البوت (مثال: سوبر جروث)" : "Bot Name (e.g. Super Growth)"}
+                      placeholder={isAr ? "اسم البوت (مثال: ديل رانر)" : "Bot name (e.g. Deal Runner)"}
                       className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs outline-none"
                     />
                     <input
                       value={customBotTitle}
                       onChange={(e) => setCustomBotTitle(e.target.value)}
-                      placeholder={isAr ? "المسمى الوظيفي" : "Role / Title"}
+                      placeholder={isAr ? "وظيفته" : "What it does"}
                       className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs outline-none"
                     />
                   </div>
                   <div className="text-[11px] text-[var(--text-secondary)]">
-                    {isAr ? "اختر مهارات لدمجها في هذا البوت:" : "Pick skills to combine into this bot:"}
+                    {isAr ? "المهارات اللي تدمجها فيه:" : "Skills to blend into it:"}
                   </div>
                   <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
                     {skills.slice(0, 30).map((s) => {
@@ -678,7 +678,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                 className="flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-xs font-semibold text-[var(--bg-surface)] transition hover:opacity-90"
               >
                 <Building2 className="h-3.5 w-3.5" />
-                <span>{isAr ? "ابنِ شركتي الآن" : "Build My Company Now"}</span>
+                <span>{isAr ? "افتح المكتب" : "Open the desk"}</span>
               </button>
             </div>
           </div>
@@ -698,7 +698,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                 {isAr ? `جاري تأسيس ${companyName}...` : `Building ${companyName}...`}
               </h2>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                {isAr ? "نجهز فريقك، غرفة العمليات، ومهام الانطلاق" : "Assembling your team, war room, and kickoff tasks"}
+                {isAr ? "بنجهز الفريق والغرفة وأول المهام" : "Setting up the crew, the room and the first tasks"}
               </p>
             </div>
 

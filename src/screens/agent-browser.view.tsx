@@ -174,7 +174,7 @@ export const EgoLiteView: React.FC<EgoLiteViewProps> = ({ language, bots }) => {
             </div>
             <div>
               <div className="flex items-center gap-2 text-sm font-bold">
-                <span>Ego Lite Agentic Browser</span>
+                <span>Live browser</span>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
                     available
@@ -267,7 +267,7 @@ export const EgoLiteView: React.FC<EgoLiteViewProps> = ({ language, bots }) => {
         {/* Live Preview Viewport */}
         <div className="flex flex-1 flex-col overflow-hidden p-4">
           {error && (
-            <div className="mb-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300">
+            <div className="mb-3 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
@@ -310,17 +310,17 @@ export const EgoLiteView: React.FC<EgoLiteViewProps> = ({ language, bots }) => {
                   {busy
                     ? isAr
                       ? "جاري الاتصال بمتصفح Ego Lite..."
-                      : "Connecting to Ego Lite browser..."
+                      : "Opening the browser..."
                     : isAr
                     ? "أدخل أي رابط أو اطلب من البوت فتح موقع لتظهر المعاينة الحية هنا."
-                    : "Enter a URL above or ask a Bot to browse to see the live Ego Lite preview here."}
+                    : "Paste a URL above, or ask a bot to browse, and the page shows up here."}
                 </div>
               </div>
             )}
 
             {frame?.title && (
               <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-[11px] text-white backdrop-blur-xs">
-                <MousePointerClick className="h-3 w-3 text-cyan-300" />
+                <MousePointerClick className="h-3 w-3 text-amber-300" />
                 <span className="max-w-[280px] truncate">{frame.title}</span>
               </div>
             )}
@@ -366,7 +366,7 @@ export const EgoLiteView: React.FC<EgoLiteViewProps> = ({ language, bots }) => {
           {snapshotText !== null && (
             <div className="mt-3 max-h-40 overflow-y-auto rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 font-mono text-[11px] whitespace-pre-wrap">
               <div className="mb-1 flex items-center justify-between font-sans text-xs font-semibold">
-                <span>Ego Lite Semantic Snapshot</span>
+                <span>Page snapshot</span>
                 <button type="button" onClick={() => setSnapshotText(null)} className="text-[var(--text-secondary)]">
                   Close
                 </button>

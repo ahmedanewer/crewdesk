@@ -61,7 +61,7 @@ export const MainViewOutlet: React.FC = () => {
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-8 py-7 shadow-xs">
             <h2 className="text-lg font-semibold">No Bots in {activeCompany?.name} yet</h2>
             <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
-              Create a Bot or add one from Marketplace templates to start chatting.
+              Hire a bot, or start from a template, and the chat opens here.
             </p>
             <div className="mt-5 flex justify-center gap-2">
               <button
@@ -74,7 +74,7 @@ export const MainViewOutlet: React.FC = () => {
                 onClick={() => setActiveRoute({ kind: "marketplace" })}
                 className="rounded-full border border-[var(--border-hairline)] px-4 py-1.5 text-xs font-medium transition hover:bg-[var(--bg-subtle)]"
               >
-                Browse Templates
+                See templates
               </button>
             </div>
           </div>

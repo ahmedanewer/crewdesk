@@ -43,7 +43,7 @@ const COLUMNS: Array<{ id: TaskStatus; label: string }> = [
 
 const PRIORITY_COLORS: Record<TaskPriority, string> = {
   low: "bg-neutral-500/15 text-neutral-600 dark:text-neutral-300",
-  medium: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
+  medium: "bg-orange-600/15 text-orange-800 dark:text-orange-300",
   high: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
   urgent: "bg-red-500/15 text-red-700 dark:text-red-300",
 };
@@ -127,7 +127,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
           <div className="text-xs font-medium text-[var(--text-secondary)]">
             {company?.name || "Company"} · Task Management
           </div>
-          <h1 className="text-xl font-semibold tracking-tight">Tasks, Schedules & Progress</h1>
+          <h1 className="text-xl font-semibold tracking-tight">Work in flight</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -460,7 +460,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
 
                           <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-[var(--border-hairline)] pt-2">
                             {task.assignedToType === "human" ? (
-                              <span className="flex items-center gap-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-[10.5px] font-medium text-blue-700 dark:text-blue-300">
+                              <span className="flex items-center gap-1 rounded-full bg-orange-700/15 px-2 py-0.5 text-[10.5px] font-medium text-orange-800 dark:text-orange-300">
                                 <User className="h-3 w-3" />
                                 {task.assignedHuman || "Me"}
                               </span>
@@ -537,7 +537,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
 
                   <div className="flex items-center gap-2">
                     {task.assignedToType === "human" ? (
-                      <span className="rounded-full bg-blue-500/15 px-2 py-0.5 text-[10.5px] text-blue-700">
+                      <span className="rounded-full bg-orange-600/15 px-2 py-0.5 text-[10.5px] text-orange-800">
                         {task.assignedHuman || "Me"}
                       </span>
                     ) : bot ? (

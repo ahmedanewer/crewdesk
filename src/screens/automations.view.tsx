@@ -188,7 +188,7 @@ export const AutomationsView: React.FC<AutomationsViewProps> = ({
         {automations.length === 0 ? (
           <div className="mx-auto mt-12 max-w-md rounded-3xl border border-dashed border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
             <Zap className="mx-auto h-8 w-8 text-[var(--text-secondary)]" />
-            <h3 className="mt-3 text-base font-semibold">No automations configured yet</h3>
+            <h3 className="mt-3 text-base font-semibold">No rules yet</h3>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Connect CRM events, Task completions, or Schedules to Bot prompts, Host PC actions, or tasks assigned to you.
             </p>

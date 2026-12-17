@@ -39,7 +39,7 @@ export const AppShell: React.FC = () => {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-3 bg-[var(--bg-canvas)] text-sm text-[var(--text-secondary)]">
         <CrewDeskLogo size={44} animated />
-        <span className="font-medium tracking-tight">Starting CrewDesk & ASP Runtime…</span>
+        <span className="font-medium tracking-tight">Opening your desk…</span>
       </div>
     );
   }

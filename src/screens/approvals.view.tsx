@@ -24,8 +24,8 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
     <div className="flex-1 overflow-y-auto bg-[var(--bg-canvas)] p-8">
       <div className="mx-auto max-w-4xl space-y-8">
         <div>
-          <div className="text-xs font-medium text-[var(--text-secondary)]">Security & Controls</div>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Approval before it ships.</h1>
+          <div className="text-xs font-medium text-[var(--text-secondary)]">Sign-off</div>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Nothing leaves without your word.</h1>
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             You choose which actions need a yes, like sending, spending, deleting, publishing, or sensitive CLI runs.
           </p>
@@ -42,7 +42,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
 
           {pending.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-secondary)]">
-              All clear! No actions waiting on your approval right now.
+              Nothing is waiting on you right now.
             </div>
           ) : (
             pending.map((apr) => (
@@ -92,7 +92,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
         {/* History */}
         {resolved.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="text-sm font-semibold text-[var(--text-secondary)]">Recent Decisions</h2>
+            <h2 className="text-sm font-semibold text-[var(--text-secondary)]">Past calls</h2>
             {resolved.slice(0, 8).map((apr) => (
               <div
                 key={apr.id}
@@ -120,7 +120,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
         <section className="space-y-2.5">
           <div className="flex items-center gap-2 text-sm font-semibold">
             <History className="h-4 w-4 text-[var(--text-secondary)]" />
-            <span>Security & ASP Audit Trail</span>
+            <span>Activity log</span>
           </div>
           <div className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
             {auditLogs.slice(0, 15).map((log, i) => (

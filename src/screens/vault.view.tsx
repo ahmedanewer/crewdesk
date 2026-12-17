@@ -32,7 +32,7 @@ export const VaultView: React.FC<VaultViewProps> = ({
       <div className="mx-auto max-w-4xl space-y-6">
         <div>
           <div className="text-xs font-medium text-[var(--text-secondary)]">Security · Encrypted AES-256-GCM</div>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Credentials stay with you.</h1>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Keys stay on this machine.</h1>
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             Passwords, API tokens, 2FA codes, and payment details stay encrypted in your local Vault. Bots work inside the sessions you sign in to — passwords are never shared in chat.
           </p>
@@ -60,7 +60,7 @@ export const VaultView: React.FC<VaultViewProps> = ({
         >
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Lock className="h-4 w-4 text-emerald-600" />
-            <span>Secure Form · Add Credential or App Session</span>
+            <span>New secret</span>
           </div>
           <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <input
@@ -126,11 +126,11 @@ export const VaultView: React.FC<VaultViewProps> = ({
           </div>
         </form>
 
-        {/* Signed in · Your sessions */}
+        {/* Saved sessions */}
         <div className="space-y-2.5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            <span>Signed in · Your sessions</span>
+            <span>Saved sessions</span>
           </div>
 
           {entries.map((entry) => (

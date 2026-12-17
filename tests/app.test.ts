@@ -387,14 +387,14 @@ describe("CrewDesk Full-Stack: Clean Onboarding, Multi-Company, Tasks, CRM, ASP 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         companyId: company1Id,
-        name: "ceo-war-room",
+        name: "ceo-floor",
         topic: "Q4 Strategic Sync",
         botIds: [bot1Id],
       }),
     });
     assert.equal(chRes.status, 201);
     const ch = (await chRes.json()) as { id: string; name: string };
-    assert.equal(ch.name, "ceo-war-room");
+    assert.equal(ch.name, "ceo-floor");
 
     const rtRes = await fetch(`${baseUrl}/api/channels/${ch.id}/discuss`, {
       method: "POST",
@@ -866,7 +866,7 @@ describe("CrewDesk: Agency Skills, Auto-Build Onboarding & Multi-Skill Bots", ()
     assert.ok(data.templates.length >= 200);
   });
 
-  it("auto-builds company with war room channel, kickoff tasks, and multi-skill bot", async () => {
+  it("auto-builds company with a shared room, kickoff tasks, and multi-skill bot", async () => {
     const onbRes = await fetch(`${baseUrl}/api/onboarding/complete`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -890,7 +890,7 @@ describe("CrewDesk: Agency Skills, Auto-Build Onboarding & Multi-Skill Bots", ()
     assert.equal(onb.company.name, "Nova Studio");
     assert.equal(onb.bots.length, 2);
     assert.deepEqual(onb.bots[0].skillIds, ["skill-engineering-frontend-developer"]);
-    assert.ok(onb.channel && onb.channel.name === "hq-war-room");
+    assert.ok(onb.channel && onb.channel.name === "hq-front-room");
 
     // Verify kickoff tasks and channel welcome message were created
     const bootRes = await fetch(`${baseUrl}/api/bootstrap?companyId=${onb.company.id}`);

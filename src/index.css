@@ -2,41 +2,46 @@
 
 @layer base {
   :root {
-    --bg-canvas: #F5F6F8;
-    --bg-surface: #FFFFFF;
-    --bg-subtle: #ECEEF2;
-    --bg-hover: #E2E5EB;
-    --bg-rail: #F0F2F5;
-    --text-primary: #0F172A;
-    --text-secondary: #64748B;
-    --border-hairline: rgba(15, 23, 42, 0.08);
-    --bubble-user: #0F172A;
-    --bubble-user-text: #F8FAFC;
-    --bubble-bot: #F1F5F9;
-    --accent-primary: #4F46E5;
-    --accent-secondary: #06B6D4;
-    --accent-soft: rgba(79, 70, 229, 0.1);
+    --bg-canvas: #F4EEE3;
+    --bg-surface: #FFFCF6;
+    --bg-subtle: #EBE3D6;
+    --bg-hover: #E1D7C6;
+    --bg-rail: #EFE7DA;
+    --text-primary: #1A1712;
+    --text-secondary: #6B6152;
+    --border-hairline: rgba(26, 23, 18, 0.10);
+    --bubble-user: #1A1712;
+    --bubble-user-text: #FBF6EC;
+    --bubble-bot: #F0E7D8;
+    --accent-primary: #B3400F;
+    --accent-secondary: #1F5C4D;
+    --accent-soft: rgba(179, 64, 15, 0.10);
   }
 
   .dark {
-    --bg-canvas: #090D16;
-    --bg-surface: #111827;
-    --bg-subtle: #1E293B;
-    --bg-hover: #283548;
-    --bg-rail: #0D1320;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --border-hairline: rgba(255, 255, 255, 0.08);
-    --bubble-user: #4F46E5;
-    --bubble-user-text: #FFFFFF;
-    --bubble-bot: #1E293B;
-    --accent-primary: #6366F1;
-    --accent-secondary: #22D3EE;
-    --accent-soft: rgba(99, 102, 241, 0.16);
+    --bg-canvas: #14110D;
+    --bg-surface: #1D1913;
+    --bg-subtle: #2A241C;
+    --bg-hover: #352D23;
+    --bg-rail: #100E0A;
+    --text-primary: #F7F1E6;
+    --text-secondary: #A79C8A;
+    --border-hairline: rgba(247, 241, 230, 0.10);
+    --bubble-user: #B3400F;
+    --bubble-user-text: #FFF9F0;
+    --bubble-bot: #2A241C;
+    --accent-primary: #E4713A;
+    --accent-secondary: #4E9B84;
+    --accent-soft: rgba(228, 113, 58, 0.16);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Space Grotesk", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.01em;
   }
 
   body {
-    font-family: "Inter", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "DM Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     overflow: hidden;
@@ -44,7 +49,7 @@
   }
 
   code, pre, .font-mono {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
 
@@ -57,11 +62,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.25);
+  background: rgba(107, 97, 82, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.45);
+  background: rgba(107, 97, 82, 0.45);
 }
 
 .drag-region {
@@ -91,10 +96,10 @@
 
 @keyframes crewdeskLogoPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.28), 0 2px 8px rgba(15, 23, 42, 0.25);
+    box-shadow: 0 0 0 0 rgba(179, 64, 15, 0.28), 0 2px 8px rgba(15, 23, 42, 0.25);
   }
   50% {
-    box-shadow: 0 0 12px 2px rgba(34, 211, 238, 0.24), 0 2px 10px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 0 12px 2px rgba(228, 113, 58, 0.24), 0 2px 10px rgba(194, 85, 31, 0.3);
   }
 }
 

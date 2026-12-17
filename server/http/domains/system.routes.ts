@@ -190,7 +190,7 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
         companyId: company.id,
         name: customBot.name.trim(),
         title: customBot.title?.trim() || "AI Teammate",
-        description: customBot.description?.trim() || `Helps ${company.name} get work done.`,
+        description: customBot.description?.trim() || `Handles whatever ${company.name} throws at it.`,
         pinned: createdBots.length < 4,
         providerId: chosenProvId,
         model: provConfig?.defaultModel || "crewdesk-auto",
@@ -205,7 +205,7 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
       const isArabic = language === "ar";
       createdChannel = db.createChannel({
         companyId: company.id,
-        name: isArabic ? "غرفة-العمليات" : "hq-war-room",
+        name: isArabic ? "غرفة-الاستقبال" : "hq-front-room",
         topic: isArabic
           ? `غرفة القيادة المشتركة لفريق ${company.name}`
           : `Shared command room for ${company.name} AI teammates`,
@@ -242,20 +242,20 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
         cardPayload: null,
         mentions: [],
         content: isArabic
-          ? `مرحباً! أنا **${leadBot.name}** في فريق **${company.name}**. جاهز لبدء العمل معك — قل لي أول أولوية عندك اليوم.`
-          : `Hi! I'm **${leadBot.name}** at **${company.name}**. Ready to execute — what's our top priority today?`,
+          ? `أهلاً من **${leadBot.name}** في **${company.name}**. المكتب فتح. نبدأ بإيه النهاردة؟`
+          : `Hello from **${leadBot.name}** at **${company.name}**. The desk is open. What are we pushing on first?`,
       });
 
       const kickoffTitles = isArabic
         ? [
-            `وضع خطة إطلاق ${company.name} لأول 30 يوم`,
-            `تحديد الجمهور المستهدف وبناء قائمة العملاء الأولى`,
-            `مراجعة مهارات الفريق وتوصيل الأدوات اللازمة`,
+            `خطة أول 30 يوم لـ ${company.name}`,
+            `تحديد العملاء المناسبين وبناء أول قائمة`,
+            `مراجعة مهارات الفريق وربط الأدوات`,
           ]
         : [
-            `Draft ${company.name} 30-day execution roadmap`,
-            `Define ICP & build initial target pipeline`,
-            `Review team skills & connect workspace tools`,
+            `Map the first 30 days for ${company.name}`,
+            `Pick the ideal customer and build a first list`,
+            `Check the crew skills and wire up the tools`,
           ];
 
       kickoffTitles.forEach((title, idx) => {
@@ -264,8 +264,8 @@ export function createSystemRouter(ctx: ApiRouteContext): Router {
           companyId: company.id,
           title,
           description: isArabic
-            ? `مهمة تأسيسية تم إنشاؤها تلقائياً عند بناء شركة ${company.name}.`
-            : `Auto-generated kickoff task for ${company.name}.`,
+            ? `مهمة بداية اتولدت مع مساحة العمل ${company.name}.`
+            : `A starter task that came with ${company.name}.`,
           priority: idx === 0 ? "high" : "medium",
           status: "todo",
           assignedBotId: assignee.id,

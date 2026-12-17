@@ -314,7 +314,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
             <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 lg:col-span-2">
               {invitedBots.length === 0 ? (
-                <span className="text-xs text-[var(--text-secondary)]">No bots assigned to this meeting.</span>
+                <span className="text-xs text-[var(--text-secondary)]">No bots on this call yet.</span>
               ) : (
                 invitedBots.map((b) => (
                   <div

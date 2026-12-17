@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/icon.svg" alt="CrewDesk" width="112" height="112" />
+  <img src="assets/mark.svg" alt="CrewDesk" width="112" height="112" />
   <h1>CrewDesk</h1>
   <p><strong>A desktop workspace for a small team of AI agents</strong></p>
   <p>Set up a company, hire agents, give them work. Every agent gets its own sandboxed computer, and anything risky comes back to you for approval.</p>
@@ -38,10 +38,10 @@ The idea is simple. An agent that can only talk is not much use. An agent that c
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/agent-chat.jpg" alt="CrewDesk: chatting with the Chief of Staff agent" width="100%" />
+  <img src="screenshots/agent-chat.jpg" alt="CrewDesk: chatting with the Desk Lead agent" width="100%" />
 </p>
 
-> **Working with an agent.** The Chief of Staff runs in its own thread with a model picker, a browser button and a shared task board behind it. The sidebar on the left is the whole company: teammates, group channels and the views below.
+> **Working with an agent.** Desk Lead runs in its own thread with a model picker, a browser button and the task board one click away. The left rail is the whole desk: the crew, the rooms, and every view below.
 
 <br />
 
@@ -49,7 +49,7 @@ The idea is simple. An agent that can only talk is not much use. An agent that c
   <img src="screenshots/tasks-board.jpg" alt="CrewDesk: the task board with work assigned to agents" width="100%" />
 </p>
 
-> **The task board.** Tasks carry a priority, a completion percentage and an assigned agent. "Run Bot" hands the task to that agent and streams its progress back into the card.
+> **The board.** Each task carries a priority, a completion percentage and the agent it belongs to. "Run Bot" hands it over and streams the progress back into the card.
 
 ---
 

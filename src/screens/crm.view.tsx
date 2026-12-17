@@ -99,7 +99,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
           <div className="text-xs font-medium text-[var(--text-secondary)]">
             {company?.name || "Company"} · Small CRM
           </div>
-          <h1 className="text-xl font-semibold tracking-tight">Pipeline, Contacts & Bot Outreach</h1>
+          <h1 className="text-xl font-semibold tracking-tight">People and deals</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

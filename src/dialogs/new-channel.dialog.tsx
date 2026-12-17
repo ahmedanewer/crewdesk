@@ -103,7 +103,7 @@ export const NewGroupChatModal: React.FC<NewGroupChatModalProps> = ({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder={isAr ? "مثال: executive-war-room" : "e.g. executive-war-room"}
+                placeholder={isAr ? "مثال: executive-floor" : "e.g. executive-floor"}
                 className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-2 pl-8 pr-3 outline-none focus:border-[var(--text-primary)]"
               />
             </div>

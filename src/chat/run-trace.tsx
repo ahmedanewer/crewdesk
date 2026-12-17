@@ -73,7 +73,7 @@ function StatusBadge({ step }: { step: RunStep }) {
   switch (step.status) {
     case "running":
     case "pending":
-      return <Loader2 className="h-3 w-3 animate-spin text-teal-600" />;
+      return <Loader2 className="h-3 w-3 animate-spin text-emerald-700" />;
     case "awaiting_permission":
       return <ShieldAlert className="h-3 w-3 text-amber-600" />;
     case "done":
@@ -83,9 +83,9 @@ function StatusBadge({ step }: { step: RunStep }) {
         <Check className="h-3 w-3 text-emerald-600" />
       );
     case "denied":
-      return <ShieldX className="h-3 w-3 text-rose-600" />;
+      return <ShieldX className="h-3 w-3 text-red-600" />;
     case "failed":
-      return <X className="h-3 w-3 text-rose-600" />;
+      return <X className="h-3 w-3 text-red-600" />;
     case "skipped":
       return <span className="text-[10px] text-[var(--text-secondary)]">skipped</span>;
     default:
@@ -106,7 +106,7 @@ export const ThinkingBlock: React.FC<{
   if (!thinking.trim()) return null;
   const preview = thinking.trim().replace(/\s+/g, " ").slice(0, 72);
   return (
-    <div className="mb-2 rounded-xl border border-violet-500/25 bg-[var(--bg-surface)] text-[12px]">
+    <div className="mb-2 rounded-xl border border-orange-600/25 bg-[var(--bg-surface)] text-[12px]">
       <button
         type="button"
         onClick={() => {
@@ -116,7 +116,7 @@ export const ThinkingBlock: React.FC<{
         className="flex w-full items-center gap-1.5 px-2.5 py-1.5 text-left font-medium text-[var(--text-secondary)]"
       >
         {open ? <ChevronDown className="h-3 w-3 shrink-0" /> : <ChevronRight className="h-3 w-3 shrink-0" />}
-        <Brain className={`h-3.5 w-3.5 shrink-0 ${streaming ? "animate-pulse text-violet-500" : "text-violet-500"}`} />
+        <Brain className={`h-3.5 w-3.5 shrink-0 ${streaming ? "animate-pulse text-orange-600" : "text-orange-600"}`} />
         <span className="shrink-0">
           {streaming ? "Thinking…" : `Thought${thinkingMs ? ` for ${formatDuration(thinkingMs)}` : ""}`}
         </span>
@@ -164,7 +164,7 @@ export const StepsTimeline: React.FC<{
         className="flex w-full items-center gap-1.5 px-2.5 py-1.5 text-left font-medium text-[var(--text-secondary)]"
       >
         {open ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
-        <ListChecks className="h-3.5 w-3.5 text-teal-600" />
+        <ListChecks className="h-3.5 w-3.5 text-emerald-700" />
         <span>
           {steps.length} step{steps.length === 1 ? "" : "s"}
           {toolCount ? ` · ${toolCount} tool${toolCount === 1 ? "" : "s"}` : ""}

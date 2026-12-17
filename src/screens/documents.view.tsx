@@ -47,8 +47,8 @@ export const DocumentsView: React.FC<{ language: "en" | "ar" }> = ({ language })
     <div className="flex-1 overflow-y-auto bg-[var(--bg-canvas)] p-8" dir={isAr ? "rtl" : "ltr"}>
       <div className="mx-auto max-w-4xl space-y-6">
         <div>
-          <div className="text-xs font-medium text-[var(--text-secondary)]">{tr("Documents area · feeds the Brain", "منطقة المستندات · تغذّي الـ Brain")}</div>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">{tr("Files your team can read.", "ملفات يقرؤها فريقك.")}</h1>
+          <div className="text-xs font-medium text-[var(--text-secondary)]">{tr("Files · everything here feeds memory", "منطقة المستندات · تغذّي الـ Brain")}</div>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">{tr("One place your crew can read.", "ملفات يقرؤها فريقك.")}</h1>
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             {tr(
               "Drop text, Markdown, CSV, JSON, code or HTML files. They are split into sections and saved to the shared Brain, so every bot and every standup can use them. PDF/Word files are stored but not read yet.",
@@ -72,13 +72,13 @@ export const DocumentsView: React.FC<{ language: "en" | "ar" }> = ({ language })
           className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed p-10 text-center ${drag ? "border-emerald-500 bg-emerald-500/5" : "border-[var(--border-hairline)]"}`}
         >
           <Upload className="h-7 w-7 text-[var(--text-secondary)]" />
-          <div className="text-sm font-medium">{busy ? tr("Uploading…", "جارٍ الرفع…") : tr("Drop files here or click to choose", "اسحب الملفات هنا أو اضغط للاختيار")}</div>
+          <div className="text-sm font-medium">{busy ? tr("Uploading…", "جارٍ الرفع…") : tr("Drop a file, or click to pick one", "اسحب الملفات هنا أو اضغط للاختيار")}</div>
           <input ref={input} type="file" multiple hidden onChange={(e) => e.target.files && void upload(e.target.files)} />
         </div>
         {error && <div className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-600">{error}</div>}
 
         <div className="space-y-2">
-          {docs.length === 0 && <p className="text-sm text-[var(--text-secondary)]">{tr("No documents yet.", "لا توجد مستندات بعد.")}</p>}
+          {docs.length === 0 && <p className="text-sm text-[var(--text-secondary)]">{tr("No files yet.", "لا توجد مستندات بعد.")}</p>}
           {docs.map((d) => (
             <div key={d.id} className="flex items-center gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
               <FileText className="h-5 w-5 shrink-0 text-[var(--text-secondary)]" />
@@ -105,7 +105,7 @@ export const DocumentsView: React.FC<{ language: "en" | "ar" }> = ({ language })
               </a>
               <button
                 type="button"
-                title={tr("Delete (also removes it from the Brain)", "حذف (ويُزال من الـ Brain)")}
+                title={tr("Delete (also drops it from memory)", "حذف (ويُزال من الـ Brain)")}
                 onClick={async () => {
                   if (!confirm(tr(`Delete ${d.name}? Its Brain entries are removed too.`, `حذف ${d.name}؟ ستُحذف مدخلاتها من الـ Brain أيضًا.`))) return;
                   await api.deleteDocument(d.id);

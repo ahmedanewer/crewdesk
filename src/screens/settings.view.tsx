@@ -133,7 +133,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="text-xs font-medium text-[var(--text-secondary)]">
               Dual ACP + ASP/1.0 · Universal IDE, CLI &amp; Model Hub
             </div>
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight">ACP + ASP, IDEs &amp; Settings</h1>
+            <h1 className="mt-1 text-3xl font-semibold tracking-tight">Settings</h1>
           </div>
 
           <div className="flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">

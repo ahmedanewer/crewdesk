@@ -144,7 +144,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-medium text-[var(--text-secondary)]">Jobs & Tools</div>
+            <div className="text-xs font-medium text-[var(--text-secondary)]">Tools & add-ons</div>
             <h1 className="mt-1 text-3xl font-semibold tracking-tight">
               Start with a Bot that knows the job.
             </h1>
@@ -175,8 +175,8 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 mode === "builtin" ? "bg-[var(--text-primary)] text-[var(--bg-surface)]" : "text-[var(--text-secondary)]"
               }`}
             >
-              <Layers className="h-3.5 w-3.5 text-cyan-500" />
-              <span>Built-in 1,000 Prompts</span>
+              <Layers className="h-3.5 w-3.5 text-amber-600" />
+              <span>1,000 ready prompts</span>
             </button>
             <button
               onClick={() => {

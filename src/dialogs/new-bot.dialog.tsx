@@ -17,16 +17,16 @@ interface NewBotModalProps {
 
 const SHAPES: BotShape[] = ["circle", "square", "cloud", "pill", "blob", "hex"];
 const COLORS = [
-  "#4DB8A7",
-  "#6E56CF",
-  "#EC4899",
-  "#2563EB",
-  "#22C55E",
-  "#EA580C",
-  "#0F766E",
-  "#6366F1",
-  "#F59E0B",
-  "#111827",
+  "#B3400F",
+  "#E4713A",
+  "#A16207",
+  "#8A3324",
+  "#6B4F3A",
+  "#1F3A31",
+  "#2E7A66",
+  "#3F5D4E",
+  "#C2410C",
+  "#1A1712",
 ];
 
 export const NewBotModal: React.FC<NewBotModalProps> = ({

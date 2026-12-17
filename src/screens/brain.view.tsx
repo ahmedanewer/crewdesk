@@ -5,12 +5,12 @@ import type { BrainEntry, BrainKind } from "../types/models";
 
 const KINDS: BrainKind[] = ["fact", "note", "decision", "standup", "meeting", "document"];
 const COLORS: Record<string, string> = {
-  fact: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-  note: "bg-slate-500/15 text-slate-700 dark:text-slate-300",
+  fact: "bg-amber-600/15 text-amber-800 dark:text-amber-300",
+  note: "bg-stone-500/15 text-stone-700 dark:text-stone-300",
   decision: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
   standup: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-  meeting: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
-  document: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
+  meeting: "bg-emerald-700/15 text-teal-800 dark:text-emerald-400",
+  document: "bg-stone-500/15 text-stone-700 dark:text-stone-300",
 };
 
 export const BrainView: React.FC<{ language: "en" | "ar" }> = ({ language }) => {
@@ -41,9 +41,9 @@ export const BrainView: React.FC<{ language: "en" | "ar" }> = ({ language }) => 
         <div>
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
             <BrainIcon className="h-4 w-4" />
-            {tr("One Brain for the whole system", "Brain واحد للنظام كله")}
+            {tr("One memory for the whole crew", "Brain واحد للنظام كله")}
           </div>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">{tr("Everything the team knows.", "كل ما يعرفه الفريق.")}</h1>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">{tr("All of it in one place.", "كل ما يعرفه الفريق.")}</h1>
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             {tr(
               "Bot memories, documents, meeting transcripts, standup updates and your own notes all flow in here, and every bot answer is grounded on it.",
@@ -65,11 +65,11 @@ export const BrainView: React.FC<{ language: "en" | "ar" }> = ({ language }) => 
 
         <div className="flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2">
           <Search className="h-4 w-4 text-[var(--text-secondary)]" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} dir="auto" placeholder={tr("Ask the Brain… (search)", "اسأل الـ Brain… (بحث)")} className="flex-1 bg-transparent text-sm outline-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} dir="auto" placeholder={tr("Search memory…", "اسأل الـ Brain… (بحث)")} className="flex-1 bg-transparent text-sm outline-none" />
         </div>
 
         <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
-          <textarea value={note} onChange={(e) => setNote(e.target.value)} dir="auto" rows={2} placeholder={tr("Teach the Brain something: a fact, decision or note…", "علّم الـ Brain شيئًا: حقيقة أو قرار أو ملاحظة…")} className="w-full resize-none bg-transparent text-sm outline-none" />
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} dir="auto" rows={2} placeholder={tr("Add a fact, a decision or a note…", "علّم الـ Brain شيئًا: حقيقة أو قرار أو ملاحظة…")} className="w-full resize-none bg-transparent text-sm outline-none" />
           <div className="mt-2 flex items-center gap-2">
             <select value={noteKind} onChange={(e) => setNoteKind(e.target.value as typeof noteKind)} className="rounded-md border border-[var(--border-hairline)] bg-transparent px-2 py-1 text-xs">
               <option value="note">note</option>
@@ -93,7 +93,7 @@ export const BrainView: React.FC<{ language: "en" | "ar" }> = ({ language }) => 
         </div>
 
         <div className="space-y-2">
-          {entries.length === 0 && <p className="text-sm text-[var(--text-secondary)]">{tr("Nothing here yet.", "لا شيء هنا بعد.")}</p>}
+          {entries.length === 0 && <p className="text-sm text-[var(--text-secondary)]">{tr("Empty for now.", "لا شيء هنا بعد.")}</p>}
           {entries.map((e) => (
             <div key={e.id} className="group rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
               <div className="mb-1 flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">

@@ -161,7 +161,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       },
       {
         kind: "ego",
-        icon: <Globe className="h-[18px] w-[18px] text-cyan-500" />,
+        icon: <Globe className="h-[18px] w-[18px] text-amber-600" />,
         label: t.egoBrowser,
         group: "sys",
       },
@@ -214,7 +214,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <RailButton
             active={isChatRoute}
             icon={<MessageSquare className="h-[18px] w-[18px]" />}
-            label={language === "ar" ? "المحادثات" : "Teammates & Chat"}
+            label={language === "ar" ? "الفريق والشات" : "Crew & chat"}
             onClick={() => {
               if (bots[0]) onSelectRoute({ kind: "bot", id: bots[0].id });
               else if (channels[0]) onSelectRoute({ kind: "channel", id: channels[0].id });
@@ -285,7 +285,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold text-white shadow-xs"
-                style={{ backgroundColor: activeCompany?.color || "#4F46E5" }}
+                style={{ backgroundColor: activeCompany?.color || "#B3400F" }}
               >
                 {(activeCompany?.name || "C").slice(0, 2).toUpperCase()}
               </div>
@@ -304,7 +304,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 onClick={() => onEditCompany(activeCompany)}
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--text-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-                title="Edit Company"
+                title="Edit workspace"
               >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
@@ -365,7 +365,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-1.5 pl-8 pr-2.5 text-xs outline-none transition focus:border-indigo-500/50"
+              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-1.5 pl-8 pr-2.5 text-xs outline-none transition focus:border-orange-600/50"
             />
           </div>
           <button
@@ -381,7 +381,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="flex-1 overflow-y-auto px-2.5 py-1">
           {bots.length === 0 ? (
             <div className="my-4 rounded-2xl border border-dashed border-[var(--border-hairline)] p-4 text-center text-xs">
-              <p className="text-[var(--text-secondary)]">No Bots in this company yet.</p>
+              <p className="text-[var(--text-secondary)]">No bots yet.</p>
               <div className="mt-2.5 flex justify-center gap-1.5">
                 <button
                   onClick={onOpenNewBot}
@@ -410,7 +410,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         onClick={() => onSelectRoute({ kind: "bot", id: bot.id })}
                         className={`group flex flex-col items-center rounded-2xl px-1.5 py-2 text-center transition ${
                           selected
-                            ? "bg-[var(--accent-soft)] ring-1 ring-indigo-500/35"
+                            ? "bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]/35"
                             : "hover:bg-[var(--bg-canvas)]"
                         }`}
                       >
@@ -435,7 +435,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               )}
 
               <div className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                {language === "ar" ? "الفريق" : "Teammates"}
+                {language === "ar" ? "الفريق" : "The crew"}
               </div>
               <div className="space-y-0.5">
                 {rosterBots.map((bot) => {
@@ -449,7 +449,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       onClick={() => onSelectRoute({ kind: "bot", id: bot.id })}
                       className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition ${
                         selected
-                          ? "bg-[var(--accent-soft)] ring-1 ring-indigo-500/30"
+                          ? "bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]/30"
                           : "hover:bg-[var(--bg-canvas)]"
                       }`}
                     >
@@ -495,7 +495,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 onClick={onCreateChannel}
                 className="rounded-md p-0.5 text-[var(--text-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-                title="New Group Channel"
+                title="New room"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -510,7 +510,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     onClick={() => onSelectRoute({ kind: "channel", id: ch.id })}
                     className={`flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-[12.5px] transition ${
                       selected
-                        ? "bg-[var(--accent-soft)] font-medium text-[var(--text-primary)] ring-1 ring-indigo-500/30"
+                        ? "bg-[var(--accent-soft)] font-medium text-[var(--text-primary)] ring-1 ring-[var(--accent-primary)]/30"
                         : "text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -561,8 +561,8 @@ const RailButton: React.FC<{
           badgeWarn
             ? "bg-amber-500 text-white"
             : active
-            ? "bg-white text-indigo-700"
-            : "bg-indigo-600 text-white"
+            ? "bg-white text-[var(--accent-primary)]"
+            : "bg-[var(--accent-primary)] text-white"
         }`}
       >
         {badge > 99 ? "99+" : badge}

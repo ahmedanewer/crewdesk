@@ -120,7 +120,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-blue-500/15 text-blue-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-orange-700/15 text-orange-700 ${className}`}
         >
           <svg viewBox="0 0 24 24" className="h-[72%] w-[72%]" fill="currentColor">
             <path d="M12 2c.4 4.9 4.1 8.6 9 9-4.9.4-8.6 4.1-9 9-.4-4.9-4.1-8.6-9-9 4.9-.4 8.6-4.1 9-9Z" />
@@ -142,7 +142,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-indigo-500/15 text-indigo-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-orange-600/15 text-orange-600 ${className}`}
         >
           <Brain className="h-[70%] w-[70%]" />
         </span>
@@ -151,7 +151,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-violet-500/15 text-violet-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-orange-700/15 text-orange-700 ${className}`}
         >
           <Globe className="h-[70%] w-[70%]" />
         </span>
@@ -160,7 +160,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-rose-500/15 text-rose-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-red-500/15 text-red-500 ${className}`}
         >
           <Zap className="h-[70%] w-[70%]" />
         </span>
@@ -178,7 +178,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-cyan-500/15 text-cyan-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-amber-600/15 text-amber-600 ${className}`}
         >
           <Code2 className="h-[70%] w-[70%]" />
         </span>
@@ -187,7 +187,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-purple-500/15 text-purple-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-stone-600/15 text-stone-600 ${className}`}
         >
           <Sparkles className="h-[70%] w-[70%]" />
         </span>
@@ -209,7 +209,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-sky-500/15 text-sky-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-amber-600/15 text-amber-600 ${className}`}
         >
           <Cpu className="h-[70%] w-[70%]" />
         </span>
@@ -232,7 +232,7 @@ export const BrandIcon: React.FC<{ brand: BrandKey | string; size?: number; clas
       return (
         <span
           style={box}
-          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-teal-500/15 text-teal-500 ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center rounded-md bg-emerald-600/15 text-emerald-600 ${className}`}
         >
           <Terminal className="h-[70%] w-[70%]" />
         </span>
