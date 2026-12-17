@@ -38,7 +38,7 @@ The idea is simple. An agent that can only talk is not much use. An agent that c
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/agent-chat.jpg" alt="CrewDesk: chatting with the Chief of Staff agent" width="100%" />
+  <img src="screenshots/agent-chat.jpg" alt="CrewDesk: chatting with the Chief of Staff agent" width="100%" />
 </p>
 
 > **Working with an agent.** The Chief of Staff runs in its own thread with a model picker, a browser button and a shared task board behind it. The sidebar on the left is the whole company: teammates, group channels and the views below.
@@ -46,7 +46,7 @@ The idea is simple. An agent that can only talk is not much use. An agent that c
 <br />
 
 <p align="center">
-  <img src="docs/screenshots/tasks-board.jpg" alt="CrewDesk: the task board with work assigned to agents" width="100%" />
+  <img src="screenshots/tasks-board.jpg" alt="CrewDesk: the task board with work assigned to agents" width="100%" />
 </p>
 
 > **The task board.** Tasks carry a priority, a completion percentage and an assigned agent. "Run Bot" hands the task to that agent and streams its progress back into the card.
@@ -108,25 +108,35 @@ Agents can call tools two ways: through the built-in engine, or through a local 
 ```text
 crewdesk/
 ├── assets/                  # App icon, tray icon and the SVG mark
-├── docs/screenshots/        # Screenshots used above
-├── electron/                # Electron main process and preload bridge
+├── screenshots/             # Screenshots used above
+├── electron/                # desktop.ts (main process) and bridge.ts (preload)
 ├── public/                  # Web favicon
 ├── server/
-│   ├── asp/                 # ASP/1.0 and ACP/1.0: protocol, CLI and IDE discovery
-│   ├── core/                # Event bus and dependency container
-│   ├── data/                # 283 agency skill templates and 1,000 prompt playbooks
-│   ├── db/                  # SQLite schema, migrations, seed data
-│   ├── engine/              # Orchestrator, computer, brain, standup, TTS, vault
-│   ├── integrations/        # Composio hub
-│   └── routes/modules/      # Six API routers: system, workspace, tasksCrm, ...
+│   ├── main.ts              # Entry point: starts HTTP + WebSocket and serves dist/
+│   ├── app/                 # Dependency container and event bus
+│   ├── agents/              # Orchestrator, run stream, brain, permissions, scheduler
+│   ├── computer/            # Sandboxed agent computer and the browser driver
+│   ├── meetings/            # Standups, meetings, voices and the local voice sidecar
+│   ├── protocols/           # ASP/1.0 and ACP/1.0 clients, CLI and IDE discovery
+│   ├── http/                # Router, request context and the six domain routers
+│   ├── storage/             # SQLite database, schema, seed and the skill catalog
+│   ├── skills/              # Built-in skill playbooks
+│   ├── connectors/          # Composio hub
+│   └── data/                # 283 skill templates and 1,000 prompt playbooks
 ├── src/
-│   ├── app/                 # App shell and the view registry
-│   ├── components/          # Sidebar, title bar, chat stage, every view and modal
-│   ├── hooks/               # WebSocket hook
+│   ├── bootstrap.tsx        # React entry
+│   ├── app-root.tsx         # Root component
+│   ├── shell/               # App shell and the view registry
+│   ├── screens/             # One file per screen (*.view.tsx)
+│   ├── chat/                # Chat stage, run trace, voice call, computer drawer
+│   ├── dialogs/             # Onboarding, company, new bot and new channel (*.dialog.tsx)
+│   ├── chrome/              # Title bar, sidebar, marks and pickers
+│   ├── api/                 # Typed API client
+│   ├── store/               # Central app store
+│   ├── hooks/               # Live WebSocket hook
 │   ├── i18n/                # English and Arabic strings
-│   ├── lib/                 # Typed API client
-│   └── state/               # Central app context
-├── tests/                   # Full-stack, ACP, group chat and catalog tests
+│   └── types/               # Shared model types
+├── tests/                   # app.test.ts plus two manual check scripts
 ├── tools/                   # rename-product.py
 └── tts/                     # Optional local voice engine (Python)
 ```
