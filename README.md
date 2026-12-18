@@ -202,3 +202,9 @@ Add `--dry-run` to see what it would touch first, or `--slug yourname` if the lo
 ## Credits
 
 The skill templates in the marketplace come from the public [agency-agents](https://github.com/msitarzewski/agency-agents) collection and are credited to it. Everything else in this repository, including the prompt playbooks, is written for CrewDesk.
+
+---
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Use it, change it, ship it, just keep the copyright line.
